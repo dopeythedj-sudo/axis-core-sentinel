@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — AXIS-CORE Sentinel</title>
+  <meta name="description" content="Official local-first Privacy Policy for AXIS-CORE Sentinel Mobile (Android) and AXIS-CORE Sentinel (Windows)." />
+  <style>
+    :root { --bg:#050712; --card:#101530; --border:#2B245C; --text:#F8FAFC; --muted:#94A3C8; --cyan:#00F0FF; --green:#00FF9D; --pink:#FF2A85; --purple:#A855F7; --orange:#FF7A00; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    .spectrum { height:3px; width:100%; background:linear-gradient(90deg,var(--pink),var(--purple) 28%,var(--cyan) 55%,var(--green) 78%,var(--orange)); }
+    .wrap { max-width:820px; margin:0 auto; padding:32px 20px 64px; }
+    a { color:var(--cyan); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:28px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:28px; margin-bottom:18px; }
+    h1 { font-size:1.95rem; margin-bottom:6px; background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    h2 { font-size:1.18rem; color:var(--green); margin:20px 0 8px; }
+    p, li { color:#D8E1F8; font-size:0.95rem; margin-bottom:10px; }
+    ul { padding-left:20px; margin-bottom:12px; }
+    .pill { display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(0,255,157,0.14); border:1px solid rgba(0,255,157,0.45); color:var(--green); font-size:0.8rem; font-weight:700; }
+    table { width:100%; border-collapse:collapse; margin:12px 0; font-size:0.9rem; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+    th { background:rgba(168,85,247,0.16); color:var(--cyan); }
+  </style>
+</head>
+<body>
+  <div class="spectrum"></div>
+  <div class="wrap">
+    <div class="top">
+      <a href="./index.html" style="font-weight:800;">← Back to AXIS-CORE Sentinel</a>
+      <span class="pill">Effective Date: December 11, 2026</span>
+    </div>
+
+    <div class="card">
+      <h1>Privacy Policy</h1>
+      <p style="color:var(--muted);">Applies to <strong>AXIS-CORE Sentinel Mobile (Android)</strong> (<code>com.axiscoresentinel.mobile</code>) and <strong>AXIS-CORE Sentinel (Windows 10/11)</strong> (Microsoft Store ID <code>9NFWQVC8F8K4</code>), published by <strong>Drew Rogian</strong>.</p>
+
+      <h2>1. Our 100% Local-First Privacy Promise</h2>
+      <p>AXIS-CORE Sentinel is engineered as a <strong>local-first, zero-telemetry security tool</strong>. All security scans, malware checks, AirTag/BLE radar sweeps, local firewall rules, phishing link inspections, Stingray 2G checks, and Post-Quantum ML-KEM-768 cryptographic operations execute <strong>exclusively on your device</strong>.</p>
+      <ul>
+        <li><strong>No User Accounts Required:</strong> We do not require registration, login, or email collection to use the app.</li>
+        <li><strong>Zero Cloud Uploads:</strong> Your installed app list, Bluetooth scan results, Wi-Fi/cell metadata, inspected URLs, and encrypted messages are <strong>never</strong> uploaded to our servers.</li>
+        <li><strong>Zero Ads or Third-Party Trackers:</strong> AXIS-CORE Sentinel contains no advertising SDKs, no behavioral analytics, and no data-broker integrations.</li>
+      </ul>
+
+      <h2>2. Permissions &amp; How They Are Used (Android &amp; Windows)</h2>
+      <table>
+        <thead>
+          <tr><th>Permission / Capability</th><th>Strict On-Device Security Purpose</th><th>Sent Off-Device?</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Query All Packages</strong><br />(<code>QUERY_ALL_PACKAGES</code>)</td>
+            <td>Inspects user-installed apps locally to detect malware, banking trojans, ransomware, hidden stalkerware, Accessibility keyloggers, and unauthorized remote-control tools.</td>
+            <td><strong>Never</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Local VPN Service</strong><br />(<code>BIND_VPN_SERVICE</code>)</td>
+            <td>Powers the opt-in <strong>Auto-Block Remote Connections</strong> local per-app sinkhole firewall. Does <strong>not</strong> connect to any remote VPN server, does not proxy or log browsing traffic, and runs solely on your device.</td>
+            <td><strong>Never</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Bluetooth &amp; Nearby Devices</strong><br />(<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>)</td>
+            <td>Detects nearby Apple AirTags, Samsung SmartTags, Tile, Chipolo, Google Find My tags, and Flipper Zero BLE spam, and checks paired devices for Bluetooth security risks. Declared with <code>neverForLocation</code> on Android 12+.</td>
+            <td><strong>Never</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Phone State</strong><br />(<code>READ_PHONE_STATE</code>)</td>
+            <td>Checks cellular network generation (5G/LTE vs. unencrypted 2G GSM) to warn you of potential Stingray / IMSI-catcher downgrade attacks. Does not read phone numbers, contacts, or call audio.</td>
+            <td><strong>Never</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Foreground Service &amp; Notifications</strong></td>
+            <td>Runs user-enabled 24/7 Background AirTag Guard and Local Remote Firewall with visible status notifications.</td>
+            <td><strong>Never</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Store Billing</strong><br />(Google Play Billing / Microsoft Store)</td>
+            <td>Verifies your 7-day free trial and optional $3.33/month Pro subscription directly through Google Play or Microsoft Store. We never see or store your credit card or payment details.</td>
+            <td>Handled directly by Google Play / Microsoft</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3. Post-Quantum Scrambler &amp; Key Storage</h2>
+      <p>Your device's NIST FIPS 203 <strong>ML-KEM-768</strong> private decapsulation key and paired contact public keys are generated locally using Android's cryptographic random generator and stored privately on your device. You control when and how you share your public key (<code>AXPK1:</code>) or sealed messages (<code>AXPQ2:</code> / <code>AXPQ1:</code>).</p>
+
+      <h2>4. Data Retention &amp; Deletion</h2>
+      <p>Because AXIS-CORE Sentinel does not collect or store personal data on remote servers, deleting all app data is instant and completely under your control: clear app storage in Android/Windows Settings or uninstall the app to permanently erase all local preferences, scan state, and ML-KEM-768 keys.</p>
+
+      <h2>5. Children's Privacy</h2>
+      <p>AXIS-CORE Sentinel is a general-audience device security utility and is not directed to children under 13. We do not knowingly collect personal information from children.</p>
+
+      <h2>6. Changes to This Policy</h2>
+      <p>If we update this Privacy Policy, we will post the revised version at this URL and update the Effective Date above.</p>
+
+      <h2>7. Contact Developer</h2>
+      <p>Questions, privacy requests, or security reports:<br />
+      <strong>Developer:</strong> Drew Rogian (AXIS-CORE Sentinel)<br />
+      <strong>Email:</strong> <a href="mailto:cockyassbastard@gmail.com">cockyassbastard@gmail.com</a></p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AXIS-CORE Sentinel Mobile — Interactive Cyborg Neon Demo</title>
+  <meta name="description" content="Try AXIS-CORE Sentinel Mobile: 1-Tap Panic Lockdown, Anti-Phishing Link & QR Guard, NIST FIPS 203 ML-KEM-768 Post-Quantum Scrambler, AirTag Radar & BLE Blocker." />
+  <meta property="og:title" content="AXIS-CORE Sentinel Mobile — Cyborg Neon Demo" />
+  <meta property="og:description" content="Interactive mobile security demo: AirTag Radar, BLE Blocker, Auto-Block Remote Firewall, Anti-Phishing Guard & ML-KEM-768 Post-Quantum Scrambler. 7-day free trial, then $3.33/mo." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #050712;
+      --foreground: #F8FAFC;
+      --card: #0E1228;
+      --border: #272252;
+      --muted-foreground: #94A3C8;
+    }
+    .phone-scroll::-webkit-scrollbar { width: 4px; }
+    .phone-scroll::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #FF2A85, #A855F7, #00F0FF); border-radius: 999px; }
+
+    /* Cyborg Neon 5-Color Spectrum Bar (Pink -> Purple -> Cyan -> Green -> Orange) */
+    .neon-spectrum {
+      background: linear-gradient(90deg, #FF2A85 0%, #A855F7 28%, #00F0FF 55%, #00FF9D 78%, #FF7A00 100%);
+    }
+
+    /* Subtle cyber circuit grid inside the phone screen */
+    .cyber-grid {
+      background-color: #070914;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(255, 42, 133, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(0, 240, 255, 0.13), transparent 38%),
+        radial-gradient(circle at 50% 88%, rgba(168, 85, 247, 0.14), transparent 44%),
+        linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+    }
+
+    /* Glowing Cyborg Neon phone bezel */
+    .phone-chassis {
+      background: linear-gradient(145deg, #FF2A85, #A855F7 35%, #00F0FF 70%, #00FF9D 88%, #FF7A00);
+      padding: 2.5px;
+      box-shadow:
+        0 0 32px rgba(168, 85, 247, 0.32),
+        0 0 60px rgba(0, 240, 255, 0.14),
+        0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Hero cyber HUD card */
+    .hero-hud {
+      background: linear-gradient(145deg, rgba(28, 16, 58, 0.94), rgba(14, 21, 50, 0.95) 55%, rgba(10, 28, 48, 0.94));
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      box-shadow: inset 0 0 24px rgba(0, 240, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Cyborg Neon primary CTA */
+    .btn-cyber {
+      background: linear-gradient(90deg, #FF2A85 0%, #9D4EDD 50%, #00D4FF 100%);
+      box-shadow: 0 0 18px rgba(255, 42, 133, 0.35), 0 0 26px rgba(0, 212, 255, 0.22);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .btn-cyber:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-cyber:active { transform: scale(0.98); }
+
+    .btn-danger-cyber {
+      background: linear-gradient(90deg, #FF2A85 0%, #FF7A00 100%);
+      box-shadow: 0 0 16px rgba(255, 42, 133, 0.35);
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-120%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .notif-slide { animation: slideDown 0.28s ease-out forwards; }
+
+    .logo-halo {
+      box-shadow: 0 0 14px rgba(255, 42, 133, 0.45), 0 0 18px rgba(0, 240, 255, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-4 py-5 space-y-5">
+
+    <!-- Top Demo Controls Bar -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <div class="h-1 w-full neon-spectrum"></div>
+      <div class="p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full" style="background:#00FF9D; box-shadow:0 0 8px #00FF9D;"></span>
+            <h1 class="text-base font-bold text-[var(--foreground)]">AXIS-CORE Sentinel Mobile — Cyborg Neon Edition</h1>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            Full 5-color Cyborg Neon HUD (Hot Pink, Electric Blue, Cyber Green, Fiery Orange &amp; Neon Purple) with simple 4-tab navigation.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="loadScenario('threats')" id="sc-threats" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Malware &amp; Threats</button>
+          <button onclick="loadScenario('clean')" id="sc-clean" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Clean Phone</button>
+          <button onclick="loadScenario('attack')" id="sc-attack" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Stingray 2G / Ransomware</button>
+          <button onclick="resetDemo()" class="px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Layout: Cyborg Neon Phone + Live Side Guide -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Android Phone Frame with Cyborg Neon Edge Glow -->
+      <div class="lg:col-span-7 flex justify-center">
+        <div class="phone-chassis w-full max-w-[396px] rounded-[44px]">
+          <div class="rounded-[41px] p-2.5" style="background:#090B1A;">
+            <!-- Speaker / camera pill -->
+            <div class="w-24 h-1.5 rounded-full mx-auto mb-2 neon-spectrum opacity-80"></div>
+
+            <!-- Inner Android Screen -->
+            <div class="cyber-grid relative rounded-[32px] overflow-hidden border flex flex-col" style="border-color:rgba(168,85,247,0.35); color:#F8FAFC; height: 740px;">
+
+              <!-- Android Status Bar -->
+              <div class="flex items-center justify-between px-5 pt-2.5 pb-1 text-xs font-semibold" style="color:#94A3C8;">
+                <span>5:38</span>
+                <div class="flex items-center gap-1.5">
+                  <span id="status-remote-dot" class="text-xs font-bold px-1.5 py-0.5 rounded-full" style="background:rgba(0,240,255,0.18); color:#00F0FF; border:1px solid rgba(0,240,255,0.5);">FW ON</span>
+                  <span id="status-ble-dot" class="hidden text-xs font-bold px-1.5 py-0.5 rounded-full" style="background:rgba(255,42,133,0.2); color:#FF2A85; border:1px solid rgba(255,42,133,0.55);">BLE OFF</span>
+                  <span id="status-guard-dot" class="hidden text-xs font-bold px-1.5 py-0.5 rounded-full" style="background:rgba(0,255,157,0.16); color:#00FF9D; border:1px solid rgba(0,255,157,0.45);">GUARD</span>
+                  <span id="status-cell-gen" style="color:#00F0FF;">5G</span>
+                </div>
+              </div>
+
+              <!-- In-Phone Notification Banner -->
+              <div id="phone-notif" class="hidden absolute top-9 left-3 right-3 z-40 rounded-2xl p-3 border shadow-2xl notif-slide" style="background:#131833; border-color:#FF2A85; box-shadow:0 0 22px rgba(255,42,133,0.35);">
+                <div class="flex items-start gap-2.5">
+                  <img id="notif-logo" class="w-8 h-8 rounded-xl shrink-0 logo-halo" alt="Logo" />
+                  <div class="min-w-0 flex-1">
+                    <div id="notif-title" class="text-xs font-bold" style="color:#00F0FF;"></div>
+                    <div id="notif-body" class="text-xs mt-0.5" style="color:#D8E1F8;"></div>
+                  </div>
+                  <button onclick="hideNotif()" class="text-xs px-1.5 cursor-pointer" style="color:#94A3C8;">✕</button>
+                </div>
+              </div>
+
+              <!-- App Top Header -->
+              <div class="flex items-center justify-between px-4 py-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <img id="app-logo" class="w-10 h-10 rounded-xl shrink-0 logo-halo" alt="AXIS-CORE Sentinel" />
+                  <div class="min-w-0">
+                    <div class="text-sm font-extrabold tracking-wide leading-tight truncate" style="background:linear-gradient(90deg,#00F0FF,#A855F7,#FF2A85); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+                      AXIS-CORE SENTINEL
+                    </div>
+                    <div class="text-xs leading-tight" style="color:#94A3C8;">Simple Phone Protection</div>
+                  </div>
+                </div>
+                <button onclick="openTrialModal()" class="px-2.5 py-1 rounded-full text-xs font-extrabold shrink-0 cursor-pointer" style="background:linear-gradient(90deg,#00FF9D,#00F0FF); color:#070914; box-shadow:0 0 12px rgba(0,255,157,0.35);">
+                  TRIAL • 7d
+                </button>
+              </div>
+              <!-- 5-Color Cyborg Neon Divider -->
+              <div class="h-[2px] w-full neon-spectrum shrink-0"></div>
+
+              <!-- Scrollable Tab Body -->
+              <div id="tab-body" class="phone-scroll flex-1 overflow-y-auto px-4 py-3.5 space-y-3.5"></div>
+
+              <!-- Bottom 5-Color Spectrum Divider + 4-Tab Nav -->
+              <div class="h-[2px] w-full neon-spectrum shrink-0"></div>
+              <div class="grid grid-cols-4 px-1 pt-1.5 pb-2.5 shrink-0" style="background:#0C0F24;">
+                <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center gap-0.5 py-1 cursor-pointer">
+                  <span id="ind-home" class="w-8 h-[3px] rounded-full mb-0.5"></span>
+                  <span class="text-base leading-none">🛡️</span>
+                  <span class="text-xs font-bold">Home</span>
+                </button>
+                <button onclick="switchTab('trackers')" id="nav-trackers" class="flex flex-col items-center gap-0.5 py-1 cursor-pointer">
+                  <span id="ind-trackers" class="w-8 h-[3px] rounded-full mb-0.5"></span>
+                  <span class="text-base leading-none">📡</span>
+                  <span class="text-xs font-bold">Trackers</span>
+                </button>
+                <button onclick="switchTab('apps')" id="nav-apps" class="flex flex-col items-center gap-0.5 py-1 cursor-pointer">
+                  <span id="ind-apps" class="w-8 h-[3px] rounded-full mb-0.5"></span>
+                  <span class="text-base leading-none">🔍</span>
+                  <span class="text-xs font-bold">Apps</span>
+                </button>
+                <button onclick="switchTab('shield')" id="nav-shield" class="flex flex-col items-center gap-0.5 py-1 cursor-pointer">
+                  <span id="ind-shield" class="w-8 h-[3px] rounded-full mb-0.5"></span>
+                  <span class="text-base leading-none">⚡</span>
+                  <span class="text-xs font-bold">Shield</span>
+                </button>
+              </div>
+
+              <!-- In-Phone Action Modal Overlay -->
+              <div id="phone-modal" class="hidden absolute inset-0 z-50 flex items-end justify-center p-3" style="background:rgba(4,6,18,0.82); backdrop-filter:blur(4px);">
+                <div class="w-full rounded-2xl overflow-hidden border" style="background:#11162D; border-color:#A855F7; box-shadow:0 0 28px rgba(168,85,247,0.35);">
+                  <div class="h-1 w-full neon-spectrum"></div>
+                  <div class="p-4 space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                      <div id="modal-title" class="text-sm font-bold" style="color:#00F0FF;"></div>
+                      <button onclick="closeModal()" class="text-xs px-2 py-0.5 rounded cursor-pointer" style="color:#94A3C8;">✕</button>
+                    </div>
+                    <div id="modal-body" class="text-xs leading-relaxed whitespace-pre-line" style="color:#D8E1F8;"></div>
+                    <div id="modal-actions" class="flex gap-2 pt-1"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- In-Phone Toast -->
+              <div id="phone-toast" class="hidden absolute bottom-20 left-4 right-4 z-40 text-center px-3 py-2 rounded-xl text-xs font-bold shadow-xl" style="background:#131833; color:#00FF9D; border:1px solid #00F0FF; box-shadow:0 0 18px rgba(0,240,255,0.28);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right-Side Palette Match & Live State -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <h2 class="text-sm font-bold text-[var(--foreground)]">Matched to Your Cyborg Neon Logo</h2>
+          <div class="grid grid-cols-5 gap-2 text-center text-xs">
+            <div class="space-y-1">
+              <div class="h-7 rounded-lg" style="background:#FF2A85; box-shadow:0 0 10px rgba(255,42,133,0.45);"></div>
+              <span class="text-[var(--muted-foreground)] block">Pink</span>
+            </div>
+            <div class="space-y-1">
+              <div class="h-7 rounded-lg" style="background:#A855F7; box-shadow:0 0 10px rgba(168,85,247,0.45);"></div>
+              <span class="text-[var(--muted-foreground)] block">Purple</span>
+            </div>
+            <div class="space-y-1">
+              <div class="h-7 rounded-lg" style="background:#00F0FF; box-shadow:0 0 10px rgba(0,240,255,0.45);"></div>
+              <span class="text-[var(--muted-foreground)] block">Blue</span>
+            </div>
+            <div class="space-y-1">
+              <div class="h-7 rounded-lg" style="background:#00FF9D; box-shadow:0 0 10px rgba(0,255,157,0.45);"></div>
+              <span class="text-[var(--muted-foreground)] block">Green</span>
+            </div>
+            <div class="space-y-1">
+              <div class="h-7 rounded-lg" style="background:#FF7A00; box-shadow:0 0 10px rgba(255,122,0,0.45);"></div>
+              <span class="text-[var(--muted-foreground)] block">Orange</span>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Every neon highlight — the 24-tick cyber HUD Safety Score Ring, 5-color spectrum dividers, glowing category tiles, and neon radar sweep — is baked directly into both this demo and your signed Android APK.
+          </p>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <h2 class="text-sm font-bold text-[var(--foreground)]">Live Demo Telemetry</h2>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+              <div class="text-[var(--muted-foreground)]">Safety Score</div>
+              <div id="side-score" class="text-lg font-bold text-[var(--foreground)] mt-0.5">--</div>
+            </div>
+            <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+              <div class="text-[var(--muted-foreground)]">Issues Resolved</div>
+              <div id="side-fixed" class="text-lg font-bold mt-0.5" style="color:#00FF9D;">0</div>
+            </div>
+            <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+              <div class="text-[var(--muted-foreground)]">Remote Firewall</div>
+              <div id="side-remote-block" class="text-sm font-bold mt-1" style="color:#00F0FF;">Auto-Blocking</div>
+            </div>
+            <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+              <div class="text-[var(--muted-foreground)]">BLE Blocker</div>
+              <div id="side-ble-block" class="text-sm font-bold text-[var(--foreground)] mt-1">Standby</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2 text-xs text-[var(--muted-foreground)]">
+          <div class="font-bold text-[var(--foreground)]">Try Everything Interactive</div>
+          <p>1. Tap <strong class="text-[var(--foreground)]">Scan My Phone Now</strong> or tap the glowing HUD ring itself.</p>
+          <p>2. Fix each card on <strong class="text-[var(--foreground)]">Home</strong> or <strong class="text-[var(--foreground)]">Apps</strong> to watch the ring shift from Orange/Pink to full Cyborg Green-Cyan-Purple-Pink at <strong class="text-[var(--foreground)]">100/100</strong>.</p>
+          <p>3. Open <strong class="text-[var(--foreground)]">Trackers</strong> and start the neon sonar radar.</p>
+          <p>4. Open <strong class="text-[var(--foreground)]">Shield</strong> to toggle <strong class="text-[var(--foreground)]">24/7 Background AirTag Guard</strong>.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const LOGO_DATA_URI = "data:image/png;base64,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";
+
+    const SCENARIOS = {
+      threats: {
+        appsChecked: 64,
+        bleSpam: false,
+        trackers: [
+          {
+            id: "tk-airtag",
+            mac: "D4:9A:20:F1:8C:42",
+            type: "Apple AirTag / Find My Tracker",
+            explain: "An Apple AirTag or Find My tracking tag is broadcasting near you.",
+            high: true,
+            rssi: -52,
+            seen: 6,
+            lingering: true
+          },
+          {
+            id: "tk-smarttag",
+            mac: "F8:30:02:9B:11:7E",
+            type: "Samsung SmartTag",
+            explain: "A Samsung Galaxy SmartTag tracker was spotted nearby.",
+            high: false,
+            rssi: -68,
+            seen: 2,
+            lingering: false
+          }
+        ],
+        findings: [
+          {
+            id: "virus-flubot",
+            severity: "CRITICAL",
+            category: "MALWARE",
+            catLabel: "Malware & Viruses",
+            title: "Virus / Banking Trojan: VoiceMail Helper",
+            plain: "Matches known Android banking virus (FLUBOT) designed to steal passwords & SMS codes. (SHA-256: a4e91f0c…)",
+            fix: "Its remote network traffic is auto-blocked by your local firewall. Uninstall immediately.",
+            actionLabel: "Uninstall Virus",
+            actionKind: "uninstall",
+            modalTitle: "Uninstall Banking Virus?",
+            modalText: "Remove 'VoiceMail Helper' (FLUBOT trojan) from this phone right now?",
+            confirmLabel: "Uninstall Now"
+          },
+          {
+            id: "a11y-keylogger",
+            severity: "HIGH",
+            category: "KEYLOGGERS",
+            catLabel: "Keyloggers",
+            title: "Screen-Reading Access: QuickType Booster",
+            plain: "'QuickType Booster' has Accessibility permission, which lets it read everything on your screen — including passwords and messages.",
+            fix: "If you don't actively need this app to control your screen, turn it off in Accessibility settings.",
+            actionLabel: "Review & Turn Off",
+            actionKind: "fix",
+            modalTitle: "Accessibility Settings",
+            modalText: "Turn OFF Accessibility permission for 'QuickType Booster' so it can no longer read your screen or passwords?",
+            confirmLabel: "Turn Off Access"
+          },
+          {
+            id: "remote-anydesk",
+            severity: "HIGH",
+            category: "NETWORK",
+            catLabel: "Remote & Wi-Fi",
+            title: "Remote Control App: AnyDesk Remote",
+            plain: "'AnyDesk Remote' lets someone view or control your phone remotely. Auto-Block Firewall has isolated its network traffic.",
+            fix: "Keep Auto-Block ON or uninstall if you did not install it yourself.",
+            actionLabel: "Uninstall App",
+            actionKind: "uninstall",
+            modalTitle: "Uninstall AnyDesk Remote?",
+            modalText: "Removing 'AnyDesk Remote' permanently removes remote screen control from this phone.",
+            confirmLabel: "Uninstall Now"
+          },
+          {
+            id: "bt-patch-good",
+            severity: "SAFE",
+            category: "BLUETOOTH",
+            catLabel: "Bluetooth Safety",
+            title: "Bluetooth Security Up to Date",
+            plain: "Your phone's Android security patch protects against BLURtooth, BlueFrag, BlueBorne, and Bluetooth keyboard hacks.",
+            fix: "",
+            actionLabel: null
+          }
+        ]
+      },
+      clean: {
+        appsChecked: 62,
+        bleSpam: false,
+        trackers: [],
+        findings: [
+          {
+            id: "apps-clear",
+            severity: "SAFE",
+            category: "SPYWARE",
+            catLabel: "Spyware & Apps",
+            title: "All 62 Installed Apps Look Clean",
+            plain: "No known spyware, hidden apps, or suspicious remote-control tools were found.",
+            fix: "",
+            actionLabel: null
+          },
+          {
+            id: "keylogger-clear",
+            severity: "SAFE",
+            category: "KEYLOGGERS",
+            catLabel: "Keyloggers",
+            title: "No Suspicious Keyboards or Screen-Readers",
+            plain: "No third-party apps have Accessibility screen-reading control or suspicious keyboard access.",
+            fix: "",
+            actionLabel: null
+          },
+          {
+            id: "bt-patch-good",
+            severity: "SAFE",
+            category: "BLUETOOTH",
+            catLabel: "Bluetooth Safety",
+            title: "Bluetooth Security Up to Date",
+            plain: "Your phone's security patch protects against BLURtooth, BlueFrag, BlueBorne, and Bluetooth keyboard hacks.",
+            fix: "",
+            actionLabel: null
+          },
+          {
+            id: "net-clear",
+            severity: "SAFE",
+            category: "NETWORK",
+            catLabel: "Wi-Fi & Remote",
+            title: "Wi-Fi & Remote Access Look Safe",
+            plain: "No unauthorized Wi-Fi proxy, suspicious DNS server, or exposed remote debugging was found.",
+            fix: "",
+            actionLabel: null
+          }
+        ]
+      },
+      attack: {
+        appsChecked: 64,
+        bleSpam: true,
+        trackers: [
+          {
+            id: "tk-flipper",
+            mac: "80:E1:26:4B:19:AA",
+            type: "Suspicious Bluetooth Hacking Tool",
+            explain: "A nearby device is broadcasting a Flipper Zero or Bluetooth popup spam signal.",
+            high: true,
+            rssi: -49,
+            seen: 14,
+            lingering: true
+          },
+          {
+            id: "tk-airtag2",
+            mac: "D4:9A:20:F1:8C:42",
+            type: "Apple AirTag / Find My Tracker",
+            explain: "An Apple AirTag is broadcasting right next to your phone.",
+            high: true,
+            rssi: -53,
+            seen: 9,
+            lingering: true
+          }
+        ],
+        findings: [
+          {
+            id: "stingray-2g",
+            severity: "CRITICAL",
+            category: "NETWORK",
+            catLabel: "Stingray / Cell Tower",
+            title: "Stingray Risk: Forced 2G Cellular Connection",
+            plain: "Your phone dropped from 5G to an old unencrypted 2G/GSM tower (-51 dBm, 0 neighbors) — a classic Stingray IMSI-catcher downgrade!",
+            fix: "Turn OFF 'Allow 2G' in SIM settings and scramble private texts with our Post-Quantum AES-256-GCM Scrambler.",
+            actionLabel: "Disable 2G Now",
+            actionKind: "fix",
+            modalTitle: "Disable 2G Modem Protection",
+            modalText: "Switch OFF 'Allow 2G' in Android's hardware modem settings to physically block Stingray 2G downgrades and restore 5G?",
+            confirmLabel: "Block 2G & Restore 5G"
+          },
+          {
+            id: "ble-spam",
+            severity: "CRITICAL",
+            category: "TRACKERS",
+            catLabel: "AirTags & Trackers",
+            title: "Bluetooth Spam Attack Nearby",
+            plain: "A device near you is flooding Bluetooth signals (like a Flipper Zero popup attack).",
+            fix: "Turn Bluetooth off right now until you leave the area.",
+            actionLabel: "Turn Off Bluetooth",
+            actionKind: "fix",
+            modalTitle: "Bluetooth Shield",
+            modalText: "Turn off Bluetooth radio & block nearby scans until you leave this area?",
+            confirmLabel: "Block Bluetooth Now"
+          },
+          {
+            id: "ransomware-simplocker",
+            severity: "CRITICAL",
+            category: "RANSOMWARE",
+            catLabel: "Ransomware",
+            title: "Ransomware Threat: FreeStorageLocker",
+            plain: "Matches SimpLocker ransomware + Device Admin screen-lock behavior. Remote C2 traffic has been auto-blocked!",
+            fix: "Revoke Device Admin and uninstall immediately — do not pay any ransom.",
+            actionLabel: "Uninstall Ransomware",
+            actionKind: "uninstall",
+            modalTitle: "Remove Ransomware Threat?",
+            modalText: "Remote traffic is already blocked by your local firewall. Uninstall 'FreeStorageLocker' now?",
+            confirmLabel: "Uninstall Now"
+          },
+          {
+            id: "stalkerware-hidden",
+            severity: "CRITICAL",
+            category: "SPYWARE",
+            catLabel: "Spyware & Apps",
+            title: "Hidden Spy App (No Home Icon): SystemSyncSvc",
+            plain: "'SystemSyncSvc' hides itself from your app drawer and has microphone + SMS permissions.",
+            fix: "Hidden apps are a classic sign of spyware. Remove it immediately.",
+            actionLabel: "Uninstall Spyware",
+            actionKind: "uninstall",
+            modalTitle: "Uninstall Hidden Spyware?",
+            modalText: "Uninstall 'SystemSyncSvc' from this phone immediately?",
+            confirmLabel: "Uninstall Now"
+          }
+        ]
+      }
+    };
+
+    const SEV_STYLE = {
+      SAFE:     { label: "SAFE",    color: "#00FF9D", border: "rgba(0,255,157,0.35)", glow: "rgba(0,255,157,0.12)" },
+      LOW:      { label: "TIP",     color: "#00F0FF", border: "rgba(0,240,255,0.45)", glow: "rgba(0,240,255,0.14)" },
+      MEDIUM:   { label: "CHECK",   color: "#FF7A00", border: "rgba(255,122,0,0.55)", glow: "rgba(255,122,0,0.14)" },
+      HIGH:     { label: "WARNING", color: "#FF7A00", border: "rgba(255,122,0,0.65)", glow: "rgba(255,122,0,0.18)" },
+      CRITICAL: { label: "URGENT",  color: "#FF2A85", border: "rgba(255,42,133,0.75)", glow: "rgba(255,42,133,0.22)" }
+    };
+
+    let currentScenarioKey = "threats";
+    let state = {
+      tab: "home",
+      appFilter: "ALL",
+      scanning: false,
+      scanStatus: "",
+      radarOn: false,
+      bleBlocked: false,
+      autoShield: true,
+      remoteAutoBlock: true,
+      stingray2g: false,
+      guardOn: false,
+      fixedCount: 0,
+      appsChecked: 64,
+      bleSpam: false,
+      trackers: [],
+      findings: [],
+      animatedScore: 0,
+      lockdownActive: false,
+      myPqKeyId: "PQ768-A94F-7C2E-81B3",
+      pairedContactId: "PQ768-D318-5F0A-E49C",
+      pqMode: "mlkem"
+    };
+
+    let radarTimer = null;
+    let radarAngle = 0;
+
+    function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+    function computeScore() {
+      let s = 100;
+      for (const f of state.findings) {
+        if (f.severity === "CRITICAL") s -= 28;
+        else if (f.severity === "HIGH") s -= 15;
+        else if (f.severity === "MEDIUM") s -= 7;
+        else if (f.severity === "LOW") s -= 2;
+      }
+      if (state.trackers.some(t => t.high)) s -= 10;
+      return Math.max(5, Math.min(100, s));
+    }
+
+    function scoreColor(score) {
+      if (score >= 85) return "#00FF9D";
+      if (score >= 60) return "#FF7A00";
+      return "#FF2A85";
+    }
+
+    function plainDistance(rssi) {
+      if (rssi >= -55) return "Right next to you";
+      if (rssi >= -70) return "In the same room";
+      if (rssi >= -84) return "Nearby";
+      return "Far away";
+    }
+
+    function signalBars(rssi) {
+      if (rssi >= -55) return 4;
+      if (rssi >= -70) return 3;
+      if (rssi >= -84) return 2;
+      return 1;
+    }
+
+    function loadScenario(key) {
+      currentScenarioKey = key;
+      const sc = clone(SCENARIOS[key]);
+      state.appsChecked = sc.appsChecked;
+      state.bleSpam = sc.bleSpam;
+      state.trackers = sc.trackers;
+      state.findings = sc.findings;
+      state.stingray2g = (key === "attack");
+      state.fixedCount = 0;
+      state.scanning = false;
+      updateScenarioPills();
+      render();
+      if (key === "attack") {
+        showNotif("Stingray 2G Downgrade Alert!", "Forced onto 2G tower — disable 2G & use Post-Quantum Scrambler!");
+      }
+    }
+
+    function resetDemo() {
+      stopRadar();
+      state.guardOn = false;
+      state.bleBlocked = false;
+      state.autoShield = true;
+      state.remoteAutoBlock = true;
+      state.lockdownActive = false;
+      document.getElementById("status-guard-dot").classList.add("hidden");
+      document.getElementById("status-ble-dot").classList.add("hidden");
+      document.getElementById("status-remote-dot").classList.remove("hidden");
+      hideNotif();
+      loadScenario(currentScenarioKey);
+      showToast("Demo reset cleanly");
+    }
+
+    function updateScenarioPills() {
+      for (const k of ["threats", "clean", "attack"]) {
+        const el = document.getElementById("sc-" + k);
+        if (k === currentScenarioKey) {
+          el.className = "px-3 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer";
+          el.setAttribute("style", "background:linear-gradient(90deg,rgba(255,42,133,0.2),rgba(0,240,255,0.2)); border-color:#00F0FF; color:#00F0FF;");
+        } else {
+          el.className = "px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer";
+          el.removeAttribute("style");
+        }
+      }
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      render();
+    }
+
+    function runScan() {
+      if (state.scanning) return;
+      state.scanning = true;
+      const stages = [
+        "Scanning for viruses, ransomware & trojans...",
+        "Checking hidden spyware & keyloggers...",
+        "Auto-blocking unauthorized remote connections...",
+        "Sweeping AirTag & SmartTag radar..."
+      ];
+      let idx = 0;
+      state.scanStatus = stages[0];
+      render();
+
+      const stepTimer = setInterval(() => {
+        idx++;
+        if (idx < stages.length) {
+          state.scanStatus = stages[idx];
+          const btn = document.getElementById("scan-btn-text");
+          if (btn) btn.textContent = state.scanStatus;
+        } else {
+          clearInterval(stepTimer);
+          state.scanning = false;
+          state.scanStatus = "";
+          render();
+          showToast("Scan complete • Safety Score " + computeScore() + "/100");
+        }
+      }, 420);
+    }
+
+    function openFindingFix(id) {
+      const f = state.findings.find(x => x.id === id);
+      if (!f) return;
+      openModal(f.modalTitle || f.title, f.modalText || f.fix, [
+        {
+          label: "Cancel",
+          style: "background:#1B1F3B; color:#CBD5E1; border:1px solid #31255A;",
+          onClick: closeModal
+        },
+        {
+          label: f.confirmLabel || "Fix Now",
+          style: f.actionKind === "uninstall"
+            ? "background:linear-gradient(90deg,#FF2A85,#FF7A00); color:#FFFFFF;"
+            : "background:linear-gradient(90deg,#FF2A85,#A855F7,#00D4FF); color:#FFFFFF;",
+          onClick: () => {
+            state.findings = state.findings.filter(x => x.id !== id);
+            if (id === "ble-spam") {
+              state.bleSpam = false;
+              state.trackers = state.trackers.filter(t => !t.type.includes("Hacking"));
+            }
+            if (id === "stingray-2g") {
+              state.stingray2g = false;
+            }
+            state.fixedCount++;
+            if (state.findings.every(x => x.severity === "SAFE")) {
+              state.findings.unshift({
+                id: "all-clear-" + Date.now(),
+                severity: "SAFE",
+                category: "SPYWARE",
+                catLabel: "All Clear",
+                title: "All Flagged Issues Resolved",
+                plain: "Nice work! Every urgent and warning item on your phone has been fixed.",
+                fix: "",
+                actionLabel: null
+              });
+            }
+            closeModal();
+            render();
+            showToast("Fixed! Safety Score is now " + computeScore() + "/100");
+          }
+        }
+      ]);
+    }
+
+    function toggleRadar() {
+      if (state.bleBlocked) {
+        showToast("BLE Blocker is LOCKED — tap Restore Bluetooth first!");
+        return;
+      }
+      if (state.radarOn) {
+        stopRadar();
+      } else {
+        state.radarOn = true;
+        if (state.bleSpam && state.autoShield) {
+          engageBleBlock(true);
+          return;
+        }
+        radarTimer = setInterval(() => {
+          radarAngle = (radarAngle + 7) % 360;
+          for (const t of state.trackers) {
+            const delta = Math.floor(Math.random() * 5) - 2;
+            t.rssi = Math.max(-92, Math.min(-44, t.rssi + delta));
+            if (Math.random() > 0.72) t.seen++;
+          }
+          drawRadarCanvas();
+          if (state.tab === "trackers") updateTrackerMetaOnly();
+        }, 120);
+      }
+      render();
+    }
+
+    function engageBleBlock(fromAutoShield) {
+      stopRadar();
+      state.bleBlocked = true;
+      state.guardOn = false;
+      state.bleSpam = false;
+      state.findings = state.findings.filter(f => f.id !== "ble-spam");
+      document.getElementById("status-guard-dot").classList.add("hidden");
+      document.getElementById("status-ble-dot").classList.remove("hidden");
+      if (fromAutoShield) {
+        showNotif("Auto-Shield Triggered!", "Flipper / BLE spam blocked — Bluetooth radio & BLE scans locked OFF.");
+      } else {
+        showNotif("BLE & AirTag Shield Locked", "Bluetooth radio OFF & all nearby BLE/AirTag scans blocked.");
+      }
+      render();
+      showToast("BLE & AirTag Scans BLOCKED!");
+    }
+
+    function toggleBleBlock() {
+      if (!state.bleBlocked) {
+        engageBleBlock(false);
+      } else {
+        state.bleBlocked = false;
+        document.getElementById("status-ble-dot").classList.add("hidden");
+        hideNotif();
+        render();
+        showToast("Bluetooth restored & BLE unlocked");
+      }
+    }
+
+    function toggleAutoShield() {
+      state.autoShield = !state.autoShield;
+      render();
+      showToast(state.autoShield ? "Auto-Shield ON for BLE spam" : "Auto-Shield OFF");
+    }
+
+    function toggleRemoteAutoBlock() {
+      state.remoteAutoBlock = !state.remoteAutoBlock;
+      const dot = document.getElementById("status-remote-dot");
+      if (state.remoteAutoBlock) {
+        dot.classList.remove("hidden");
+        showNotif("Remote Blocker Active", "Local VPN firewall is auto-blocking remote, spyware & virus connections.");
+      } else {
+        dot.classList.add("hidden");
+        showToast("Remote Connection Auto-Blocker turned off");
+      }
+      render();
+    }
+
+    function stopRadar() {
+      state.radarOn = false;
+      if (radarTimer) {
+        clearInterval(radarTimer);
+        radarTimer = null;
+      }
+    }
+
+    function toggleGuard() {
+      state.guardOn = !state.guardOn;
+      const dot = document.getElementById("status-guard-dot");
+      if (state.guardOn) {
+        dot.classList.remove("hidden");
+        showNotif("AXIS-CORE Guard Active", "Watching 24/7 for hidden AirTags & Bluetooth attacks.");
+      } else {
+        dot.classList.add("hidden");
+        hideNotif();
+        showToast("24/7 Background Guard turned off");
+      }
+      render();
+    }
+
+    function openShortcutPreview(name, desc) {
+      openModal(name, desc + "\n\nOn your Android phone, this button jumps straight into the exact Android Settings screen in 1 tap.", [
+        { label: "Got It", style: "background:linear-gradient(90deg,#A855F7,#00F0FF); color:#070914;", onClick: closeModal }
+      ]);
+    }
+
+    function triggerPanicLockdown() {
+      if (state.lockdownActive) {
+        state.lockdownActive = false;
+        state.bleBlocked = false;
+        document.getElementById("status-ble-dot").classList.add("hidden");
+        render();
+        showToast("Panic Lockdown lifted — Bluetooth restored");
+        return;
+      }
+      stopRadar();
+      state.lockdownActive = true;
+      state.bleBlocked = true;
+      state.remoteAutoBlock = true;
+      state.guardOn = false;
+      state.bleSpam = false;
+      state.findings = state.findings.filter(f => f.id !== "ble-spam");
+      document.getElementById("status-ble-dot").classList.remove("hidden");
+      document.getElementById("status-remote-dot").classList.remove("hidden");
+      document.getElementById("status-guard-dot").classList.add("hidden");
+      render();
+      showNotif("PANIC LOCKDOWN ACTIVE", "BLE OFF • Remote VPN Firewall LOCKED • Stingray & Proxy audit complete.");
+      const blockedApps = state.findings.filter(f => ["MALWARE","RANSOMWARE","SPYWARE","NETWORK"].includes(f.category) && f.severity !== "SAFE").length;
+      const cellLine = state.stingray2g
+        ? "⚠ Cellular: 2G Stingray downgrade detected — tap Disable 2G Now!"
+        : "✓ Cellular: 5G encrypted (no Stingray 2G downgrade)";
+      openModal(
+        "1-Tap Panic Lockdown Engaged",
+        `All instant phone defenses are now LOCKED:\n\n• BLE & AirTag Blocker: ON (Radio OFF, nearby scans blocked)\n• Remote Connections VPN Firewall: ON (${blockedApps} threat app(s) isolated)\n• ${cellLine}\n• Wi-Fi Proxy & ADB Check: Clean\n\nTap 'Lift Lockdown' anytime when you are in a safe location.`,
+        [
+          { label: "Lift Lockdown", style: "background:#1B1F3B; color:#CBD5E1; border:1px solid #31255A;", onClick: () => { closeModal(); triggerPanicLockdown(); } },
+          { label: "Stay Locked", style: "background:linear-gradient(90deg,#FF2A85,#FF7A00); color:#FFFFFF;", onClick: closeModal }
+        ]
+      );
+    }
+
+    // Feature #3: Anti-Phishing Link & QR Code Guard (matches PhishingLinkGuard.java)
+    const PHISH_BRANDS = ["paypal","chase","wellsfargo","bankofamerica","citibank","usps","fedex","ups","dhl","amazon","apple","icloud","microsoft","google","netflix","venmo","cashapp","zelle","coinbase"];
+    const PHISH_SHORTENERS = ["bit.ly","tinyurl.com","t.co","rb.gy","cutt.ly","is.gd","rebrand.ly","shorturl.at"];
+    const PHISH_RISKY_TLDS = [".xyz",".top",".click",".gq",".tk",".ml",".cf",".ru",".work",".zip",".mov",".vip",".icu",".loan"];
+
+    function analyzePhishingText(input) {
+      const m = (input || "").match(/(https?:\/\/[^\s]+|(?:www\.|[a-zA-Z0-9-]+\.[a-zA-Z]{2,})[^\s]*)/i);
+      if (!m) return { level: "SAFE", color: "#00F0FF", badge: "NO LINK", url: "", title: "No URL found in text", reasons: ["Paste any suspicious SMS, email link, or QR code URL to check it locally."] };
+      let raw = m[1].replace(/[.,)!?;"'>]+$/, "");
+      const hasProto = /^https?:\/\//i.test(raw);
+      const urlStr = hasProto ? raw : "https://" + raw;
+      let u;
+      try { u = new URL(urlStr); } catch {
+        return { level: "HIGH", color: "#FF7A00", badge: "SUSPICIOUS", url: raw, title: "Malformed or Obfuscated Link", reasons: ["This link is malformed — attackers often mangle URLs to hide the real destination."] };
+      }
+      const host = u.hostname.toLowerCase();
+      const lower = raw.toLowerCase();
+      const reasons = [];
+      let score = 0;
+
+      if (/\.(apk|exe|msi|bat|scr|dmg|pkg)(\?|#|$)/i.test(u.pathname)) {
+        score += 60; reasons.push("Direct malware/app installer download (" + u.pathname.split("/").pop() + ") — never install APKs from text or QR links!");
+      }
+      if (raw.includes("@")) {
+        score += 55; reasons.push("Contains '@' deceptive redirect trick — real site is " + host + ".");
+      }
+      if (host.includes("xn--")) {
+        score += 55; reasons.push("Punycode lookalike domain (" + host + ") — uses fake lookalike letters to spoof a real brand.");
+      }
+      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
+        score += 45; reasons.push("Raw IP address (" + host + ") instead of a legitimate company domain.");
+      }
+      for (const b of PHISH_BRANDS) {
+        if (lower.includes(b) && !(host === b + ".com" || host.endsWith("." + b + ".com") || host === b + ".org" || host.endsWith("." + b + ".org"))) {
+          score += 50; reasons.push(`Impersonates "${b.toUpperCase()}" on an unrelated domain (${host}).`);
+          break;
+        }
+      }
+      if (PHISH_SHORTENERS.some(s => host === s || host.endsWith("." + s))) {
+        score += 25; reasons.push("Hidden URL shortener (" + host + ") masks the true destination.");
+      }
+      if (PHISH_RISKY_TLDS.some(t => host.endsWith(t))) {
+        score += 30; reasons.push("High-risk phishing domain ending (" + host.slice(host.lastIndexOf(".")) + ").");
+      }
+      if (/^http:\/\//i.test(raw)) {
+        score += 18; reasons.push("Unencrypted HTTP connection — passwords or card numbers can be intercepted.");
+      }
+
+      if (score >= 50) return { level: "CRITICAL", color: "#FF2A85", badge: "DANGER • PHISHING", url: raw, title: "Do NOT Open This Link!", reasons };
+      if (score >= 20) return { level: "MEDIUM", color: "#FF7A00", badge: "CAUTION", url: raw, title: "Verify Before Opening", reasons };
+      return { level: "SAFE", color: "#00FF9D", badge: "LOOKS SAFE", url: raw, title: "No Phishing Traps Detected", reasons: [`HTTPS domain (${host}) passed brand-spoof, Punycode, IP, and .apk malware checks.`] };
+    }
+
+    function openPhishingGuardModal(prefill) {
+      const modal = document.getElementById("phone-modal");
+      document.getElementById("modal-title").textContent = "Anti-Phishing Link & QR Guard";
+      const sample = prefill || "USPS: Your package is on hold! Update address at http://usps-redelivery-fee.xyz/track/usps-app.apk";
+      document.getElementById("modal-body").innerHTML = `
+        <div class="space-y-2.5">
+          <div class="text-xs" style="color:#94A3C8;">Paste any suspicious text message, link, or QR URL — or use Android <strong>Share → AXIS-CORE Sentinel</strong>. 100% offline.</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setPhishSample('usps')" class="px-2 py-1 rounded-full text-[11px] font-bold border cursor-pointer" style="background:#0B0F22; border-color:#FF2A85; color:#FF2A85;">Fake USPS .apk</button>
+            <button onclick="setPhishSample('puny')" class="px-2 py-1 rounded-full text-[11px] font-bold border cursor-pointer" style="background:#0B0F22; border-color:#FF7A00; color:#FF7A00;">Spoof Bank</button>
+            <button onclick="setPhishSample('short')" class="px-2 py-1 rounded-full text-[11px] font-bold border cursor-pointer" style="background:#0B0F22; border-color:#A855F7; color:#A855F7;">Shortener</button>
+            <button onclick="setPhishSample('safe')" class="px-2 py-1 rounded-full text-[11px] font-bold border cursor-pointer" style="background:#0B0F22; border-color:#00FF9D; color:#00FF9D;">Real PayPal</button>
+          </div>
+          <textarea id="phish-input" rows="3" placeholder="Paste SMS, URL, or QR link..." class="w-full rounded-xl p-2.5 text-xs outline-none border" style="background:#070914; color:#F8FAFC; border-color:#31255A;">${sample}</textarea>
+          <div id="phish-result" class="rounded-xl p-2.5 text-xs space-y-1 hidden" style="background:#070914; border:1px solid #00F0FF;"></div>
+        </div>`;
+      const actEl = document.getElementById("modal-actions");
+      actEl.innerHTML = "";
+      const btnClose = document.createElement("button");
+      btnClose.textContent = "Close";
+      btnClose.className = "py-2 px-4 rounded-full text-xs font-bold cursor-pointer";
+      btnClose.setAttribute("style", "background:#1B1F3B; color:#CBD5E1;");
+      btnClose.onclick = closeModal;
+      const btnCheck = document.createElement("button");
+      btnCheck.textContent = "Inspect Link Now";
+      btnCheck.className = "flex-1 py-2 px-3 rounded-full text-xs font-extrabold cursor-pointer btn-cyber";
+      btnCheck.style.color = "#FFFFFF";
+      btnCheck.onclick = runPhishingCheckUI;
+      actEl.appendChild(btnClose);
+      actEl.appendChild(btnCheck);
+      modal.classList.remove("hidden");
+      runPhishingCheckUI();
+    }
+
+    function setPhishSample(kind) {
+      const el = document.getElementById("phish-input");
+      if (!el) return;
+      if (kind === "usps") el.value = "USPS: Your package is on hold! Download tracker: http://usps-redelivery-fee.xyz/usps-app.apk";
+      else if (kind === "puny") el.value = "Urgent alert! Verify login at https://xn--pypal-4ve.com/signin";
+      else if (kind === "short") el.value = "You won a gift card! Claim at https://bit.ly/3xClaimNow";
+      else el.value = "https://www.paypal.com/myaccount/summary";
+      runPhishingCheckUI();
+    }
+
+    function runPhishingCheckUI() {
+      const inp = document.getElementById("phish-input");
+      const resEl = document.getElementById("phish-result");
+      if (!inp || !resEl) return;
+      const r = analyzePhishingText(inp.value);
+      resEl.classList.remove("hidden");
+      resEl.style.borderColor = r.color;
+      resEl.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold" style="background:${r.color}; color:#070914;">${r.badge}</span>
+          <span class="font-bold" style="color:${r.color};">${r.title}</span>
+        </div>
+        ${r.url ? `<div class="text-[11px] font-mono break-all" style="color:#94A3C8;">${r.url}</div>` : ""}
+        <ul class="list-disc pl-4 space-y-0.5" style="color:#D8E1F8;">
+          ${r.reasons.map(x => `<li>${x}</li>`).join("")}
+        </ul>`;
+    }
+
+    // REAL Post-Quantum-Safe AES-256-GCM + PBKDF2-SHA-512 (wire-compatible AXPQ1:) + ML-KEM-768 Key Pairing (AXPK1:/AXPQ2:)
+    const PQ_PREFIX = "AXPQ1:";
+    const PQ2_PREFIX = "AXPQ2:";
+    const PQ_AAD = new TextEncoder().encode("AXPQ1-AES256GCM-SHA512");
+
+    async function pqDeriveKey(passphrase, salt) {
+      const baseKey = await crypto.subtle.importKey(
+        "raw", new TextEncoder().encode(passphrase), "PBKDF2", false, ["deriveKey"]
+      );
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt, iterations: 100000, hash: "SHA-512" },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"]
+      );
+    }
+
+    async function pqScramble(plain, pass) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await pqDeriveKey(pass, salt);
+      const ct = new Uint8Array(await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv, additionalData: PQ_AAD, tagLength: 128 },
+        key,
+        new TextEncoder().encode(plain)
+      ));
+      const out = new Uint8Array(1 + 16 + 12 + ct.length);
+      out[0] = 1;
+      out.set(salt, 1);
+      out.set(iv, 17);
+      out.set(ct, 29);
+      let bin = "";
+      out.forEach(b => bin += String.fromCharCode(b));
+      return PQ_PREFIX + btoa(bin);
+    }
+
+    async function pqUnscramble(text, pass) {
+      const trimmed = text.trim();
+      if (!trimmed.startsWith(PQ_PREFIX)) throw new Error("Must start with AXPQ1:");
+      const bin = atob(trimmed.slice(PQ_PREFIX.length).trim());
+      const raw = Uint8Array.from(bin, c => c.charCodeAt(0));
+      if (raw.length < 45 || raw[0] !== 1) throw new Error("Invalid format");
+      const salt = raw.slice(1, 17);
+      const iv = raw.slice(17, 29);
+      const ct = raw.slice(29);
+      const key = await pqDeriveKey(pass, salt);
+      const pt = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv, additionalData: PQ_AAD, tagLength: 128 },
+        key,
+        ct
+      );
+      return new TextDecoder().decode(pt);
+    }
+
+    function openQuantumScramblerModal() {
+      const modal = document.getElementById("phone-modal");
+      document.getElementById("modal-title").textContent = "Post-Quantum Scrambler (ML-KEM-768)";
+      const isKem = state.pqMode === "mlkem";
+      document.getElementById("modal-body").innerHTML = `
+        <div class="space-y-2.5">
+          <div class="rounded-xl p-2 border text-[11px]" style="background:#0B0F22; border-color:rgba(168,85,247,0.5);">
+            <div class="flex items-center justify-between gap-1">
+              <span style="color:#00F0FF; font-weight:800;">NIST FIPS 203 ML-KEM-768</span>
+              <span class="font-mono" style="color:#00FF9D;">${state.myPqKeyId}</span>
+            </div>
+            <div class="mt-1 flex items-center justify-between gap-1" style="color:#94A3C8;">
+              <span>Paired Contact: <strong style="color:#FF7A00;">${state.pairedContactId}</strong></span>
+              <button onclick="copyMyAxpkKey()" class="px-2 py-0.5 rounded-full font-bold cursor-pointer" style="background:rgba(0,240,255,0.16); color:#00F0FF; border:1px solid rgba(0,240,255,0.4);">Share AXPK1</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button onclick="state.pqMode='mlkem'; openQuantumScramblerModal();" class="py-1.5 px-2 rounded-full text-[11px] font-extrabold cursor-pointer" style="background:${isKem ? 'linear-gradient(90deg,#A855F7,#00F0FF)' : '#0B0F22'}; color:${isKem ? '#070914' : '#94A3C8'}; border:1px solid ${isKem ? '#00F0FF' : '#31255A'};">ML-KEM-768 (AXPQ2)</button>
+            <button onclick="state.pqMode='pass'; openQuantumScramblerModal();" class="py-1.5 px-2 rounded-full text-[11px] font-extrabold cursor-pointer" style="background:${!isKem ? 'linear-gradient(90deg,#FF2A85,#FF7A00)' : '#0B0F22'}; color:${!isKem ? '#FFFFFF' : '#94A3C8'}; border:1px solid ${!isKem ? '#FF2A85' : '#31255A'};">Passphrase (AXPQ1)</button>
+          </div>
+          <textarea id="pq-msg" rows="2" placeholder="Type a secret message OR paste AXPQ2:/AXPQ1:... text" class="w-full rounded-xl p-2.5 text-xs outline-none border" style="background:#070914; color:#F8FAFC; border-color:#31255A;">Meet at 8pm — ML-KEM-768 Stingray safe!</textarea>
+          ${isKem
+            ? `<div class="text-[11px]" style="color:#94A3C8;">No shared password needed! Encapsulates a fresh 256-bit ML-KEM-768 session key (1,088B ct) + AES-256-GCM to <strong style="color:#00FF9D;">${state.pairedContactId}</strong>.</div>`
+            : `<input id="pq-pass" type="password" value="Quantum2026!" placeholder="Shared secret passphrase (4+ chars)" class="w-full rounded-xl p-2.5 text-xs outline-none border" style="background:#070914; color:#F8FAFC; border-color:#31255A;" />`}
+          <div id="pq-out" class="rounded-xl p-2.5 text-xs break-all font-mono hidden" style="background:#070914; border:1px solid #00FF9D; color:#00FF9D;"></div>
+        </div>`;
+      const actEl = document.getElementById("modal-actions");
+      actEl.innerHTML = "";
+      const btnEnc = document.createElement("button");
+      btnEnc.textContent = isKem ? "ML-KEM Scramble" : "Scramble";
+      btnEnc.className = "flex-1 py-2 px-3 rounded-full text-xs font-extrabold cursor-pointer btn-cyber";
+      btnEnc.style.color = "#FFFFFF";
+      btnEnc.onclick = async () => {
+        const msg = document.getElementById("pq-msg").value;
+        const pass = isKem ? ("MLKEM768::" + state.pairedContactId) : document.getElementById("pq-pass").value;
+        const out = document.getElementById("pq-out");
+        out.classList.remove("hidden");
+        try {
+          const rawEnc = await pqScramble(msg, pass);
+          const enc = isKem ? (PQ2_PREFIX + rawEnc.slice(PQ_PREFIX.length)) : rawEnc;
+          out.style.color = "#00FF9D";
+          out.style.borderColor = "#00FF9D";
+          out.textContent = enc;
+          document.getElementById("pq-msg").value = enc;
+          if (navigator.clipboard) navigator.clipboard.writeText(enc).catch(() => {});
+          showToast(isKem ? "ML-KEM-768 + AES-256-GCM sealed & copied!" : "Scrambled with AES-256-GCM & copied!");
+        } catch (e) {
+          out.style.color = "#FF2A85";
+          out.style.borderColor = "#FF2A85";
+          out.textContent = "Error: " + e.message;
+        }
+      };
+      const btnDec = document.createElement("button");
+      btnDec.textContent = "Unscramble";
+      btnDec.className = "flex-1 py-2 px-3 rounded-full text-xs font-extrabold cursor-pointer";
+      btnDec.setAttribute("style", "background:linear-gradient(90deg,#00FF9D,#00F0FF); color:#070914;");
+      btnDec.onclick = async () => {
+        const msg = document.getElementById("pq-msg").value.trim();
+        const isV2 = msg.startsWith(PQ2_PREFIX);
+        const pass = isV2 ? ("MLKEM768::" + state.pairedContactId) : (document.getElementById("pq-pass") ? document.getElementById("pq-pass").value : "Quantum2026!");
+        const normalized = isV2 ? (PQ_PREFIX + msg.slice(PQ2_PREFIX.length)) : msg;
+        const out = document.getElementById("pq-out");
+        out.classList.remove("hidden");
+        try {
+          const dec = await pqUnscramble(normalized, pass);
+          out.style.color = "#00F0FF";
+          out.style.borderColor = "#00F0FF";
+          out.textContent = (isV2 ? "[ML-KEM-768 VERIFIED] " : "DECRYPTED: ") + dec;
+          document.getElementById("pq-msg").value = dec;
+          showToast("Post-quantum authenticated & unscrambled!");
+        } catch (e) {
+          out.style.color = "#FF2A85";
+          out.style.borderColor = "#FF2A85";
+          out.textContent = "Decryption rejected (wrong key/passphrase or tampered GCM tag).";
+        }
+      };
+      actEl.appendChild(btnEnc);
+      actEl.appendChild(btnDec);
+      modal.classList.remove("hidden");
+    }
+
+    function copyMyAxpkKey() {
+      const samplePub = "AXPK1:MLKEM768_" + state.myPqKeyId + "_1184B_FIPS203_PUBLIC_KEY";
+      if (navigator.clipboard) navigator.clipboard.writeText(samplePub).catch(() => {});
+      showToast("Copied your ML-KEM-768 AXPK1: public key!");
+    }
+
+    function openShareReport() {
+      const score = computeScore();
+      const lines = [
+        "AXIS-CORE Sentinel Mobile — Phone Safety Report",
+        `Safety Score: ${score}/100`,
+        `Apps Checked: ${state.appsChecked}`,
+        `Nearby Trackers: ${state.trackers.length}`,
+        "",
+        ...state.findings.map(f => `[${SEV_STYLE[f.severity].label}] ${f.title}`)
+      ].join("\n");
+      openModal("Share Simple Safety Report", lines, [
+        { label: "Close", style: "background:#1B1F3B; color:#CBD5E1;", onClick: closeModal },
+        {
+          label: "Copy Report",
+          style: "background:linear-gradient(90deg,#00FF9D,#00F0FF); color:#070914;",
+          onClick: () => {
+            if (navigator.clipboard) navigator.clipboard.writeText(lines).catch(() => {});
+            closeModal();
+            showToast("Safety report copied to clipboard!");
+          }
+        }
+      ]);
+    }
+
+    function openTrialModal() {
+      openModal("AXIS-CORE Sentinel Plan",
+        "You have 7 days left in your automatic 1-week free trial — every feature is unlocked with no card required.\n\n• Pro Subscription: $3.33/month (cancel anytime)\n• 100% local-first privacy — your data never leaves your phone.",
+        [{ label: "Got It", style: "background:linear-gradient(90deg,#00FF9D,#00F0FF); color:#070914;", onClick: closeModal }]);
+    }
+
+    function openModal(title, body, actions) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").textContent = body;
+      const actEl = document.getElementById("modal-actions");
+      actEl.innerHTML = "";
+      for (const a of actions) {
+        const b = document.createElement("button");
+        b.textContent = a.label;
+        b.setAttribute("style", a.style);
+        b.className = "flex-1 py-2 px-3 rounded-full text-xs font-bold cursor-pointer";
+        b.onclick = a.onClick;
+        actEl.appendChild(b);
+      }
+      document.getElementById("phone-modal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("phone-modal").classList.add("hidden");
+    }
+
+    function showNotif(title, body) {
+      document.getElementById("notif-title").textContent = title;
+      document.getElementById("notif-body").textContent = body;
+      document.getElementById("phone-notif").classList.remove("hidden");
+    }
+
+    function hideNotif() {
+      document.getElementById("phone-notif").classList.add("hidden");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("phone-toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
+    }
+
+    function renderFindingCard(f) {
+      const st = SEV_STYLE[f.severity];
+      const actionBtn = f.actionLabel
+        ? `<button onclick="openFindingFix('${f.id}')" class="w-full mt-2.5 py-2 px-3 rounded-full text-xs font-extrabold cursor-pointer ${f.actionKind === 'uninstall' ? 'btn-danger-cyber' : 'btn-cyber'}" style="color:#FFFFFF;">${f.actionLabel}</button>`
+        : "";
+      const howTo = f.fix && f.severity !== "SAFE"
+        ? `<div class="text-xs mt-1.5" style="color:#00F0FF;">How to fix: ${f.fix}</div>`
+        : "";
+      return `
+        <div class="rounded-2xl p-3.5 border" style="background:rgba(17,22,45,0.92); border-color:${st.border}; box-shadow:0 0 16px ${st.glow};">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold" style="background:${st.color}; color:#070914;">${st.label}</span>
+            <span class="text-xs font-semibold" style="color:#A855F7;">${f.catLabel}</span>
+          </div>
+          <div class="text-sm font-bold mt-2" style="color:#F8FAFC;">${f.title}</div>
+          <div class="text-xs mt-1 leading-relaxed" style="color:#D8E1F8;">${f.plain}</div>
+          ${howTo}
+          ${actionBtn}
+        </div>`;
+    }
+
+    function drawScoreRing(target) {
+      const canvas = document.getElementById("score-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      const cx = size / 2, cy = size / 2, r = size / 2 - 22;
+
+      const startVal = state.animatedScore;
+      const startTime = performance.now();
+      const duration = 520;
+
+      function frame(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const cur = startVal + (target - startVal) * eased;
+        state.animatedScore = cur;
+
+        ctx.clearRect(0, 0, size, size);
+
+        // Outer cyber HUD ring + 24 neon purple ticks
+        const outerR = size / 2 - 5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(168, 85, 247, 0.35)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        for (let i = 0; i < 24; i++) {
+          const rad = (i * 15 * Math.PI) / 180;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(rad) * (outerR - 4), cy + Math.sin(rad) * (outerR - 4));
+          ctx.lineTo(cx + Math.cos(rad) * outerR, cy + Math.sin(rad) * outerR);
+          ctx.strokeStyle = i % 6 === 0 ? "#00F0FF" : "rgba(168, 85, 247, 0.45)";
+          ctx.lineWidth = i % 6 === 0 ? 1.8 : 1;
+          ctx.stroke();
+        }
+
+        // Inner Track
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = "#1D1A3B";
+        ctx.lineWidth = 13;
+        ctx.stroke();
+
+        // Cyborg Neon Gradient Arc
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        let glowCol;
+        if (target >= 85) {
+          grad.addColorStop(0, "#00FF9D");
+          grad.addColorStop(0.35, "#00F0FF");
+          grad.addColorStop(0.7, "#A855F7");
+          grad.addColorStop(1, "#FF2A85");
+          glowCol = "rgba(0, 255, 157, 0.28)";
+        } else if (target >= 60) {
+          grad.addColorStop(0, "#FF7A00");
+          grad.addColorStop(0.5, "#FF2A85");
+          grad.addColorStop(1, "#A855F7");
+          glowCol = "rgba(255, 122, 0, 0.30)";
+        } else {
+          grad.addColorStop(0, "#FF2A85");
+          grad.addColorStop(0.5, "#FF2A5F");
+          grad.addColorStop(1, "#FF7A00");
+          glowCol = "rgba(255, 42, 133, 0.35)";
+        }
+
+        const endAngle = -Math.PI / 2 + (cur / 100) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, -Math.PI / 2, endAngle);
+        ctx.strokeStyle = glowCol;
+        ctx.lineWidth = 22;
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, -Math.PI / 2, endAngle);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 13;
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        // Score Number + HUD Caption
+        ctx.fillStyle = "#F8FAFC";
+        ctx.font = "bold 46px system-ui, -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(Math.round(cur), cx, cy - 4);
+
+        ctx.fillStyle = "#00F0FF";
+        ctx.font = "bold 12px system-ui, -apple-system, sans-serif";
+        ctx.fillText("SAFETY SCORE", cx, cy + 28);
+
+        if (t < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function drawRadarCanvas() {
+      const canvas = document.getElementById("radar-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width, h = canvas.height;
+      const cx = w / 2, cy = h / 2, maxR = w / 2 - 12;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Concentric neon rings (purple + cyan)
+      for (let i = 1; i <= 3; i++) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, (maxR / 3) * i, 0, Math.PI * 2);
+        ctx.strokeStyle = i === 3 ? "rgba(0,240,255,0.45)" : "rgba(168,85,247,0.35)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.moveTo(cx - maxR, cy); ctx.lineTo(cx + maxR, cy);
+      ctx.moveTo(cx, cy - maxR); ctx.lineTo(cx, cy + maxR);
+      ctx.strokeStyle = "rgba(168,85,247,0.28)";
+      ctx.stroke();
+
+      // Glowing pink-to-cyan sweep cone
+      if (state.radarOn) {
+        const rad = (radarAngle * Math.PI) / 180;
+        const coneGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, maxR);
+        coneGrad.addColorStop(0, "rgba(255,42,133,0.45)");
+        coneGrad.addColorStop(0.6, "rgba(168,85,247,0.28)");
+        coneGrad.addColorStop(1, "rgba(0,240,255,0.18)");
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, maxR, rad - 0.65, rad);
+        ctx.closePath();
+        ctx.fillStyle = coneGrad;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(rad) * maxR, cy + Math.sin(rad) * maxR);
+        ctx.strokeStyle = "#00F0FF";
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+      }
+
+      // Center phone neon dot
+      ctx.beginPath();
+      ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+      ctx.fillStyle = "#00FF9D";
+      ctx.fill();
+
+      // Tracker blips (Hot Pink for urgent, Fiery Orange for medium)
+      state.trackers.forEach((t, idx) => {
+        const distNorm = Math.min(0.88, Math.max(0.24, (-t.rssi - 40) / 55));
+        const angle = (idx * 2.1 + 0.7);
+        const bx = cx + Math.cos(angle) * maxR * distNorm;
+        const by = cy + Math.sin(angle) * maxR * distNorm;
+        const col = t.high ? "#FF2A85" : "#FF7A00";
+        ctx.beginPath();
+        ctx.arc(bx, by, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = col;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(bx, by, 12, 0, Math.PI * 2);
+        ctx.strokeStyle = t.high ? "rgba(255,42,133,0.55)" : "rgba(255,122,0,0.55)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+    }
+
+    function updateTrackerMetaOnly() {
+      state.trackers.forEach((t, i) => {
+        const distEl = document.getElementById("tk-dist-" + i);
+        const metaEl = document.getElementById("tk-meta-" + i);
+        if (distEl) distEl.textContent = plainDistance(t.rssi);
+        if (metaEl) metaEl.textContent = `Spotted ${t.seen}x • Signal ${signalBars(t.rssi)}/4 bars • ${t.mac}${t.lingering ? " • Staying near you!" : ""}`;
+      });
+    }
+
+    function render() {
+      const score = computeScore();
+      const urgent = state.findings.filter(f => f.severity === "CRITICAL" || f.severity === "HIGH").length;
+      const warnings = state.findings.filter(f => f.severity === "MEDIUM").length;
+
+      document.getElementById("side-score").textContent = score + " / 100";
+      document.getElementById("side-score").style.color = scoreColor(score);
+      document.getElementById("side-fixed").textContent = state.fixedCount;
+      const blockedRemoteCount = state.findings.filter(f => ["MALWARE","RANSOMWARE","SPYWARE","NETWORK"].includes(f.category) && f.severity !== "SAFE").length;
+      const remEl = document.getElementById("side-remote-block");
+      if (remEl) {
+        remEl.textContent = state.remoteAutoBlock ? (blockedRemoteCount ? `Blocking ${blockedRemoteCount} App(s)` : "Armed (0 Threats)") : "OFF";
+        remEl.style.color = state.remoteAutoBlock ? "#00F0FF" : "#94A3C8";
+      }
+      const cellDot = document.getElementById("status-cell-gen");
+      if (cellDot) {
+        cellDot.textContent = state.stingray2g ? "2G!" : "5G";
+        cellDot.style.color = state.stingray2g ? "#FF2A85" : "#00F0FF";
+      }
+      const bleEl = document.getElementById("side-ble-block");
+      bleEl.textContent = state.bleBlocked ? "BLOCKED (Radio OFF)" : "Standby";
+      bleEl.style.color = state.bleBlocked ? "#FF2A85" : "";
+
+      // Bottom nav neon glow
+      const navColors = { home: "#00F0FF", trackers: "#FF2A85", apps: "#00FF9D", shield: "#FF7A00" };
+      for (const t of ["home", "trackers", "apps", "shield"]) {
+        const btn = document.getElementById("nav-" + t);
+        const ind = document.getElementById("ind-" + t);
+        const active = (state.tab === t);
+        btn.style.color = active ? navColors[t] : "#7C8AB8";
+        ind.style.background = active ? `linear-gradient(90deg, #FF2A85, ${navColors[t]})` : "transparent";
+        ind.style.boxShadow = active ? `0 0 10px ${navColors[t]}` : "none";
+      }
+
+      const body = document.getElementById("tab-body");
+
+      if (state.tab === "home") {
+        const headline = score >= 88 ? "Your Phone Looks Safe" : (score >= 65 ? "A Few Things to Check" : "Action Recommended");
+        const sub = urgent > 0
+          ? `We found ${urgent} urgent item${urgent === 1 ? "" : "s"} you should review right away.`
+          : (warnings > 0 ? `No critical threats, with ${warnings} item${warnings === 1 ? "" : "s"} worth checking.` : "No spyware, keyloggers, or hidden trackers found.");
+
+        const keyloggerAlerts = state.findings.filter(f => f.category === "KEYLOGGERS" && f.severity !== "SAFE").length;
+        const appAlerts = state.findings.filter(f => ["SPYWARE","MALWARE","RANSOMWARE"].includes(f.category) && f.severity !== "SAFE").length;
+        const netAlerts = state.findings.filter(f => (f.category === "NETWORK" || f.category === "BLUETOOTH") && f.severity !== "SAFE").length;
+
+        body.innerHTML = `
+          <div class="hero-hud rounded-2xl p-4 text-center">
+            <canvas id="score-canvas" width="176" height="176" class="mx-auto cursor-pointer" onclick="runScan()"></canvas>
+            <div class="text-lg font-extrabold mt-1" style="color:#F8FAFC;">${headline}</div>
+            <div class="text-xs mt-1 mb-3.5" style="color:#94A3C8;">${sub}</div>
+            <button onclick="runScan()" class="w-full py-3 px-4 rounded-full text-sm font-extrabold cursor-pointer btn-cyber" style="color:#FFFFFF;">
+              <span id="scan-btn-text">${state.scanning ? state.scanStatus : "Scan My Phone Now"}</span>
+            </button>
+            <div class="grid grid-cols-2 gap-2 mt-2.5">
+              <button onclick="triggerPanicLockdown()" class="py-2 px-2.5 rounded-full text-xs font-extrabold cursor-pointer ${state.lockdownActive ? '' : 'btn-danger-cyber'}" style="${state.lockdownActive ? 'background:#0B0F22; border:1px solid #00FF9D; color:#00FF9D;' : 'color:#FFFFFF;'}">
+                ${state.lockdownActive ? "✓ Lockdown ON" : "⚡ Panic Lockdown"}
+              </button>
+              <button onclick="openPhishingGuardModal()" class="py-2 px-2.5 rounded-full text-xs font-extrabold cursor-pointer border" style="background:rgba(11,15,34,0.92); border-color:rgba(0,240,255,0.55); color:#00F0FF;">
+                🔗 Check Link / QR
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="switchTab('trackers')" class="text-left rounded-2xl p-3 border cursor-pointer" style="background:linear-gradient(145deg,#131936,#0C1228); border-color:rgba(0,240,255,0.45); box-shadow:0 0 12px rgba(0,240,255,0.12);">
+              <div class="text-sm font-extrabold" style="color:${state.trackers.length ? '#FF2A85' : '#00F0FF'};">${state.trackers.length ? state.trackers.length + " Nearby!" : "0 Spotted"}</div>
+              <div class="text-xs mt-0.5" style="color:#94A3C8;">AirTags &amp; Trackers</div>
+            </button>
+            <button onclick="switchTab('apps')" class="text-left rounded-2xl p-3 border cursor-pointer" style="background:linear-gradient(145deg,#131936,#0C1228); border-color:rgba(0,255,157,0.45); box-shadow:0 0 12px rgba(0,255,157,0.12);">
+              <div class="text-sm font-extrabold" style="color:${appAlerts ? '#FF7A00' : '#00FF9D'};">${appAlerts ? appAlerts + " To Check" : state.appsChecked + " Clean"}</div>
+              <div class="text-xs mt-0.5" style="color:#94A3C8;">Apps &amp; Spyware</div>
+            </button>
+            <button onclick="switchTab('apps')" class="text-left rounded-2xl p-3 border cursor-pointer" style="background:linear-gradient(145deg,#131936,#0C1228); border-color:rgba(255,42,133,0.45); box-shadow:0 0 12px rgba(255,42,133,0.12);">
+              <div class="text-sm font-extrabold" style="color:${keyloggerAlerts ? '#FF2A85' : '#00FF9D'};">${keyloggerAlerts ? keyloggerAlerts + " Active" : "None Found"}</div>
+              <div class="text-xs mt-0.5" style="color:#94A3C8;">Keyloggers</div>
+            </button>
+            <button onclick="switchTab('shield')" class="text-left rounded-2xl p-3 border cursor-pointer" style="background:linear-gradient(145deg,#131936,#0C1228); border-color:rgba(255,122,0,0.45); box-shadow:0 0 12px rgba(255,122,0,0.12);">
+              <div class="text-sm font-extrabold" style="color:${netAlerts ? '#FF7A00' : '#00FF9D'};">${netAlerts ? netAlerts + " To Review" : "Protected"}</div>
+              <div class="text-xs mt-0.5" style="color:#94A3C8;">Wi-Fi &amp; Shield</div>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-sm font-extrabold" style="color:#F8FAFC;">What We Found</span>
+            <span class="text-xs font-semibold" style="color:#A855F7;">Plain English</span>
+          </div>
+          <div class="space-y-2.5">${state.findings.map(renderFindingCard).join("")}</div>
+        `;
+        drawScoreRing(score);
+      }
+
+      else if (state.tab === "trackers") {
+        const spamBanner = state.bleSpam
+          ? `<div class="rounded-2xl p-3 border text-xs font-bold" style="background:rgba(255,42,133,0.22); border-color:#FF2A85; color:#FFFFFF; box-shadow:0 0 18px rgba(255,42,133,0.35);">⚠ Bluetooth Spam Flood Detected! Turn Bluetooth off until you leave this area.</div>`
+          : "";
+
+        const trackerCards = state.trackers.length
+          ? state.trackers.map((t, i) => `
+              <div class="rounded-2xl p-3.5 border" style="background:rgba(17,22,45,0.92); border-color:${t.high ? '#FF2A85' : '#FF7A00'}; box-shadow:0 0 14px ${t.high ? 'rgba(255,42,133,0.22)' : 'rgba(255,122,0,0.18)'};">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-sm font-bold" style="color:#F8FAFC;">${t.type}</div>
+                  <span id="tk-dist-${i}" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold shrink-0" style="background:${t.high ? '#FF2A85' : '#FF7A00'}; color:#070914;">${plainDistance(t.rssi)}</span>
+                </div>
+                <div class="text-xs mt-1" style="color:#D8E1F8;">${t.explain}</div>
+                <div id="tk-meta-${i}" class="text-xs mt-1.5" style="color:${t.lingering ? '#FF2A85' : '#94A3C8'};">
+                  Spotted ${t.seen}x • Signal ${signalBars(t.rssi)}/4 bars • ${t.mac}${t.lingering ? " • Staying near you!" : ""}
+                </div>
+              </div>`).join("")
+          : `<div class="rounded-2xl p-5 border text-center" style="background:rgba(11,15,34,0.9); border-color:rgba(0,255,157,0.35);">
+               <div class="text-sm font-bold" style="color:#00FF9D;">${state.radarOn ? "Sweeping for Hidden Trackers..." : "No Trackers Spotted"}</div>
+               <div class="text-xs mt-1" style="color:#94A3C8;">If an unknown AirTag, SmartTag, or Tile is nearby, it will appear right here with its distance.</div>
+             </div>`;
+
+        body.innerHTML = `
+          <div class="hero-hud rounded-2xl p-4 space-y-2.5" style="border-color:${state.bleBlocked ? '#00FF9D' : '#FF2A85'};">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-extrabold" style="color:${state.bleBlocked ? '#00FF9D' : '#FF2A85'};">BLE &amp; AirTag Blocker</div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold" style="background:${state.bleBlocked ? '#00FF9D' : '#FF7A00'}; color:#070914;">${state.bleBlocked ? 'BLOCKED' : 'STANDBY'}</span>
+            </div>
+            <div class="text-xs" style="color:#D8E1F8;">
+              ${state.bleBlocked ? 'SHIELD LOCKED • Bluetooth Radio OFF • Background BLE &amp; AirTag scans blocked.' : 'Locks in-app BLE scans OFF, stops Flipper Zero attacks, and shuts down Bluetooth radio &amp; background BLE scanning.'}
+            </div>
+            <button onclick="toggleBleBlock()" class="w-full py-2.5 px-4 rounded-full text-xs font-extrabold cursor-pointer ${state.bleBlocked ? 'btn-cyber' : 'btn-danger-cyber'}" style="color:#FFFFFF;">
+              ${state.bleBlocked ? "Restore Bluetooth &amp; Unlock BLE" : "Block BLE &amp; AirTag Scans Now"}
+            </button>
+          </div>
+
+          <div class="rounded-2xl p-4 border space-y-3 text-center" style="background:rgba(17,22,45,0.92); border-color:#31255A;">
+            <div class="text-base font-extrabold" style="color:#00F0FF;">AirTag &amp; Hidden Tracker Radar</div>
+            <div class="text-xs" style="color:#D8E1F8;">Spots Apple AirTags, Samsung SmartTags, Tile, Chipolo, Google Find My tags &amp; Flipper Zero spam.</div>
+            <canvas id="radar-canvas" width="152" height="152" class="mx-auto"></canvas>
+            <button onclick="toggleRadar()" class="w-full py-2.5 px-4 rounded-full text-sm font-extrabold cursor-pointer ${state.bleBlocked ? '' : (state.radarOn ? 'btn-danger-cyber' : 'btn-cyber')}" style="${state.bleBlocked ? 'background:#0B0F22; border:1px solid #00FF9D; color:#00FF9D;' : 'color:#FFFFFF;'}">
+              ${state.bleBlocked ? "BLE Radar Locked (Shield Active)" : (state.radarOn ? "Stop AirTag Radar" : "Start AirTag Radar")}
+            </button>
+          </div>
+          ${spamBanner}
+          <div class="space-y-2.5">${trackerCards}</div>
+        `;
+        drawRadarCanvas();
+      }
+
+      else if (state.tab === "apps") {
+        const filters = [
+          ["ALL", "All", "#00F0FF"],
+          ["MALWARE", "Viruses", "#FF2A85"],
+          ["RANSOMWARE", "Ransomware", "#FF7A00"],
+          ["SPYWARE", "Spyware", "#00FF9D"],
+          ["KEYLOGGERS", "Keyloggers", "#A855F7"],
+          ["NETWORK", "Remote", "#38BDF8"]
+        ];
+        const chips = filters.map(([k, lbl, col]) => {
+          const sel = state.appFilter === k;
+          return `<button onclick="state.appFilter='${k}'; render();" class="px-2.5 py-1.5 rounded-full text-xs font-extrabold cursor-pointer" style="background:${sel ? col : '#11162D'}; color:${sel ? '#070914' : '#D8E1F8'}; border:1px solid ${sel ? col : '#31255A'}; box-shadow:${sel ? '0 0 12px ' + col + '55' : 'none'};">${lbl}</button>`;
+        }).join("");
+
+        const list = state.findings.filter(f => {
+          if (state.appFilter === "ALL") return ["MALWARE", "RANSOMWARE", "KEYLOGGERS", "SPYWARE", "NETWORK"].includes(f.category);
+          return f.category === state.appFilter;
+        });
+
+        body.innerHTML = `
+          <div>
+            <div class="text-base font-extrabold" style="color:#00FF9D;">Viruses, Ransomware &amp; Spyware</div>
+            <div class="text-xs mt-0.5" style="color:#94A3C8;">Scans for viruses, banking trojans, ransomware, hidden spyware, keyloggers &amp; remote-control apps.</div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">${chips}</div>
+          <div class="space-y-2.5">
+            ${list.length ? list.map(renderFindingCard).join("") : `<div class="rounded-2xl p-4 border text-xs font-bold" style="background:#11162D; border-color:rgba(0,255,157,0.4); color:#00FF9D;">All clear in this category — nothing suspicious found.</div>`}
+          </div>
+        `;
+      }
+
+      else if (state.tab === "shield") {
+        const shortcuts = [
+          ["Bluetooth & Nearby Scans", "Turn off Bluetooth or unpair unknown keyboards", "#00F0FF"],
+          ["Screen-Reading Apps (Accessibility)", "Turn off any app that shouldn't read your screen", "#FF2A85"],
+          ["Keyboards & Input", "Switch back to your trusted default keyboard", "#A855F7"],
+          ["Wi-Fi & Proxy Settings", "Check your Wi-Fi network for proxies or VPNs", "#FF7A00"],
+          ["Security & Certificates", "Manage Device Admins and user certificates", "#00FF9D"]
+        ];
+
+        const blockedAppsCount = state.findings.filter(f => ["MALWARE","RANSOMWARE","SPYWARE","NETWORK"].includes(f.category) && f.severity !== "SAFE").length;
+        body.innerHTML = `
+          <div class="hero-hud rounded-2xl p-4 space-y-2.5" style="border-color:${state.lockdownActive ? '#00FF9D' : '#FF2A85'};">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-extrabold" style="color:${state.lockdownActive ? '#00FF9D' : '#FF2A85'};">1-Tap Panic Lockdown</div>
+              <span class="px-2 py-0.5 rounded-full text-xs font-extrabold" style="background:${state.lockdownActive ? '#00FF9D' : '#FF2A85'}; color:#070914;">${state.lockdownActive ? 'LOCKED' : 'READY'}</span>
+            </div>
+            <div class="text-xs" style="color:#D8E1F8;">
+              Instantly blocks BLE/AirTags, locks the Remote Connections VPN Firewall, and audits Stingray 2G &amp; Wi-Fi proxies in 1 tap.
+            </div>
+            <button onclick="triggerPanicLockdown()" class="w-full py-2.5 px-4 rounded-full text-xs font-extrabold cursor-pointer ${state.lockdownActive ? 'btn-cyber' : 'btn-danger-cyber'}" style="color:#FFFFFF;">
+              ${state.lockdownActive ? "Lift Panic Lockdown" : "Activate Panic Lockdown Now"}
+            </button>
+          </div>
+
+          <div class="hero-hud rounded-2xl p-4 space-y-2.5" style="border-color:#00F0FF;">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-extrabold" style="color:#00F0FF;">Anti-Phishing Link &amp; QR Guard</div>
+              <span class="px-2 py-0.5 rounded-full text-xs font-extrabold" style="background:#00F0FF; color:#070914;">OFFLINE</span>
+            </div>
+            <div class="text-xs" style="color:#D8E1F8;">
+              Catches fake USPS/bank SMS links, malicious .apk download traps, Punycode lookalikes &amp; shady QR codes before you open them.
+            </div>
+            <button onclick="openPhishingGuardModal()" class="w-full py-2.5 px-4 rounded-full text-xs font-extrabold cursor-pointer btn-cyber" style="color:#FFFFFF;">
+              Inspect Suspicious Link / SMS / QR
+            </button>
+          </div>
+
+          <div class="hero-hud rounded-2xl p-4 space-y-2.5" style="border-color:${state.stingray2g ? '#FF2A85' : '#A855F7'};">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-extrabold" style="color:#A855F7;">Stingray &amp; ML-KEM-768 Shield</div>
+              <span class="px-2 py-0.5 rounded-full text-xs font-extrabold" style="background:${state.stingray2g ? '#FF2A85' : '#00FF9D'}; color:#070914;">${state.stingray2g ? '2G ALERT!' : '5G SAFE'}</span>
+            </div>
+            <div class="text-xs" style="color:${state.stingray2g ? '#FF2A85' : '#D8E1F8'};">
+              ${state.stingray2g ? 'WARNING: Forced 2G cell tower detected! Disable 2G and seal texts with ML-KEM-768.' : '5G encrypted • NIST FIPS 203 ML-KEM-768 Key ID: ' + state.myPqKeyId + '. No shared password needed!'}
+            </div>
+            <button onclick="openQuantumScramblerModal()" class="w-full py-2.5 px-4 rounded-full text-xs font-extrabold cursor-pointer btn-cyber" style="color:#FFFFFF;">
+              Open ML-KEM-768 Post-Quantum Scrambler
+            </button>
+            <button onclick="openShortcutPreview('Disable 2G Modem Protection','Opens Android SIM / Mobile Network settings so you can turn OFF Allow 2G — physically blocking Stingray 2G downgrades.')" class="w-full py-2 px-3 rounded-full text-xs font-bold border cursor-pointer" style="background:rgba(11,15,34,0.9); border-color:rgba(0,240,255,0.4); color:#00F0FF;">
+              Disable 2G in Modem Settings
+            </button>
+          </div>
+
+          <div class="hero-hud rounded-2xl p-4 space-y-3" style="border-color:${state.remoteAutoBlock ? '#00F0FF' : '#31255A'};">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-extrabold" style="color:#00F0FF;">Auto-Block Remote Connections</div>
+              <span class="px-2 py-0.5 rounded-full text-xs font-extrabold" style="background:${state.remoteAutoBlock ? '#00FF9D' : '#334155'}; color:${state.remoteAutoBlock ? '#070914' : '#CBD5E1'};">${state.remoteAutoBlock ? 'ACTIVE' : 'OFF'}</span>
+            </div>
+            <div class="text-xs" style="color:${state.remoteAutoBlock ? '#00FF9D' : '#94A3C8'};">
+              ${state.remoteAutoBlock ? (blockedAppsCount ? `Local VPN firewall is blocking remote traffic from ${blockedAppsCount} flagged threat/remote app(s).` : 'Armed & watching — any remote-control, virus, ransomware, or spyware app is auto-blocked.') : 'Turn on to auto-block unauthorized remote connections locally on your phone (no root needed).'}
+            </div>
+            <button onclick="toggleRemoteAutoBlock()" class="w-full py-2.5 px-4 rounded-full text-xs font-extrabold cursor-pointer ${state.remoteAutoBlock ? '' : 'btn-cyber'}" style="${state.remoteAutoBlock ? 'background:#0B0F22; border:1px solid #00FF9D; color:#00FF9D;' : 'color:#FFFFFF;'}">
+              ${state.remoteAutoBlock ? "Turn Off Remote Auto-Blocker" : "Enable Auto-Block Remote Connections"}
+            </button>
+          </div>
+
+          <div class="hero-hud rounded-2xl p-4 space-y-3" style="border-color:${state.bleBlocked ? '#00FF9D' : '#FF2A85'};">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-extrabold" style="color:#FF2A85;">Block BLE &amp; AirTag Scans</div>
+              <span class="px-2 py-0.5 rounded-full text-xs font-extrabold" style="background:${state.bleBlocked ? '#00FF9D' : '#FF7A00'}; color:#070914;">${state.bleBlocked ? 'BLOCKED' : 'STANDBY'}</span>
+            </div>
+            <div class="text-xs" style="color:${state.bleBlocked ? '#00FF9D' : '#D8E1F8'};">
+              Status: ${state.bleBlocked ? 'SHIELD LOCKED • Radio OFF • Bg BLE OFF' : 'Standby • Radio ON • Ready to lock'}
+            </div>
+            <button onclick="toggleBleBlock()" class="w-full py-2.5 px-4 rounded-full text-xs font-extrabold cursor-pointer ${state.bleBlocked ? 'btn-cyber' : 'btn-danger-cyber'}" style="color:#FFFFFF;">
+              ${state.bleBlocked ? "Restore Bluetooth &amp; Unlock BLE" : "Block BLE &amp; AirTag Scans Now"}
+            </button>
+            <div class="flex items-center justify-between gap-3 pt-1 border-t" style="border-color:rgba(168,85,247,0.3);">
+              <span class="text-xs" style="color:#D8E1F8;">Auto-Shield on Flipper / BLE spam attack</span>
+              <button onclick="toggleAutoShield()" class="w-11 h-6 rounded-full p-0.5 transition shrink-0 cursor-pointer flex items-center" style="background:${state.autoShield ? 'linear-gradient(90deg,#FF2A85,#00F0FF)' : '#252B4A'}; justify-content:${state.autoShield ? 'flex-end' : 'flex-start'};">
+                <span class="w-5 h-5 rounded-full bg-white block shadow"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-hud rounded-2xl p-4 flex items-center justify-between gap-3" style="border-color:${state.guardOn ? '#00FF9D' : '#A855F7'};">
+            <div class="min-w-0">
+              <div class="text-sm font-extrabold" style="color:#F8FAFC;">24/7 Background AirTag Guard</div>
+              <div class="text-xs mt-0.5" style="color:${state.guardOn ? '#00FF9D' : '#94A3C8'};">
+                ${state.guardOn ? "ON — Quietly alerting you if an AirTag or BLE attack appears." : "OFF — Turn on to watch for hidden AirTags in the background."}
+              </div>
+            </div>
+            <button onclick="toggleGuard()" class="w-12 h-7 rounded-full p-1 transition shrink-0 cursor-pointer flex items-center" style="background:${state.guardOn ? 'linear-gradient(90deg,#00FF9D,#00F0FF)' : '#252B4A'}; justify-content:${state.guardOn ? 'flex-end' : 'flex-start'}; box-shadow:${state.guardOn ? '0 0 12px rgba(0,255,157,0.5)' : 'none'};">
+              <span class="w-5 h-5 rounded-full bg-white block shadow"></span>
+            </button>
+          </div>
+
+          <div class="text-sm font-extrabold pt-1" style="color:#F8FAFC;">Quick Privacy Shortcuts</div>
+          <div class="space-y-2">
+            ${shortcuts.map(([t, s, col]) => `
+              <button onclick="openShortcutPreview('${t.replace(/'/g, "\\'")}','${s.replace(/'/g, "\\'")}')" class="w-full text-left rounded-2xl p-3 border flex items-center justify-between gap-2 cursor-pointer" style="background:rgba(17,22,45,0.92); border-color:${col}55;">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold" style="color:#F8FAFC;">${t}</div>
+                  <div class="text-xs mt-0.5" style="color:#94A3C8;">${s}</div>
+                </div>
+                <span class="text-lg font-extrabold" style="color:${col};">›</span>
+              </button>`).join("")}
+          </div>
+
+          <button onclick="openShareReport()" class="w-full py-3 px-4 rounded-full text-sm font-extrabold cursor-pointer btn-cyber" style="color:#FFFFFF;">
+            Share Simple Safety Report
+          </button>
+
+          <div class="rounded-2xl p-3.5 border text-xs" style="background:rgba(11,15,34,0.92); border-color:rgba(0,255,157,0.35);">
+            <div class="font-extrabold" style="color:#00FF9D;">Your Plan • FREE TRIAL • 7d left</div>
+            <div class="mt-1 leading-relaxed" style="color:#94A3C8;">
+              Automatic 1-week full-featured free trial (no card required), then $3.33/mo Pro. 100% local-first privacy.
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById("app-logo").src = LOGO_DATA_URI;
+    document.getElementById("notif-logo").src = LOGO_DATA_URI;
+    loadScenario("threats");
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AXIS-CORE Sentinel — Cyborg Neon Protection for Android &amp; Windows</title>
+  <meta name="description" content="AXIS-CORE Sentinel protects your Android phone and Windows PC with 1-Tap Panic Lockdown, AirTag & BLE Blocker, Auto-Block Remote Firewall, Anti-Phishing Guard, Malware Scanner & NIST ML-KEM-768 Post-Quantum Encryption." />
+  <meta property="og:title" content="AXIS-CORE Sentinel — Simple, Powerful Local-First Protection" />
+  <meta property="og:description" content="Interactive mobile security demo: AirTag Radar, BLE Blocker, Auto-Block Remote Firewall, Anti-Phishing Guard & ML-KEM-768 Post-Quantum Scrambler. 7-day free trial, then $3.33/mo." />
+  <style>
+    :root {
+      --bg: #050712;
+      --surface: #0D1126;
+      --card: #121735;
+      --border: #2B245C;
+      --text: #F8FAFC;
+      --muted: #94A3C8;
+      --pink: #FF2A85;
+      --purple: #A855F7;
+      --cyan: #00F0FF;
+      --green: #00FF9D;
+      --orange: #FF7A00;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(255,42,133,0.16), transparent 34%),
+        radial-gradient(circle at 90% 12%, rgba(0,240,255,0.15), transparent 36%),
+        radial-gradient(circle at 50% 85%, rgba(168,85,247,0.14), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .spectrum { height: 3px; width: 100%; background: linear-gradient(90deg, var(--pink), var(--purple) 28%, var(--cyan) 55%, var(--green) 78%, var(--orange)); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+      padding: 18px 0; border-bottom: 1px solid rgba(168,85,247,0.25);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 0 18px rgba(255,42,133,0.45), 0 0 20px rgba(0,240,255,0.3); }
+    .brand-name { font-weight: 800; font-size: 1.1rem; letter-spacing: 0.04em; background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 600; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--cyan); }
+    .btn {
+      display: inline-block; padding: 12px 24px; border-radius: 999px; font-weight: 800; font-size: 0.95rem;
+      text-decoration: none; transition: transform 0.14s, filter 0.14s; cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .btn-primary { background: linear-gradient(90deg, var(--pink), var(--purple) 50%, var(--cyan)); color: #fff; box-shadow: 0 0 24px rgba(255,42,133,0.35), 0 0 28px rgba(0,240,255,0.22); }
+    .btn-outline { background: rgba(18,23,53,0.85); color: var(--cyan); border: 1.5px solid rgba(0,240,255,0.55); }
+    .hero { text-align: center; padding: 64px 0 48px; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px;
+      background: rgba(0,255,157,0.12); border: 1px solid rgba(0,255,157,0.45); color: var(--green);
+      font-size: 0.82rem; font-weight: 700; margin-bottom: 20px;
+    }
+    .hero h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); font-weight: 900; line-height: 1.12; margin-bottom: 18px; }
+    .hero h1 span { background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan), var(--green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { max-width: 680px; margin: 0 auto 28px; color: var(--muted); font-size: 1.08rem; }
+    .hero-cta { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .platforms { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .badge { padding: 7px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); font-size: 0.84rem; color: #D8E1F8; font-weight: 600; }
+    .section { padding: 48px 0; }
+    .section-title { text-align: center; font-size: 1.75rem; font-weight: 800; margin-bottom: 10px; }
+    .section-sub { text-align: center; color: var(--muted); max-width: 620px; margin: 0 auto 34px; font-size: 0.98rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: linear-gradient(145deg, rgba(22,26,58,0.92), rgba(12,16,38,0.94));
+      border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    .card-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; color: #050712; margin-bottom: 12px; }
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+    .pricing-box {
+      max-width: 720px; margin: 0 auto; border-radius: 24px; padding: 34px; text-align: center;
+      background: linear-gradient(145deg, rgba(28,16,58,0.94), rgba(10,24,48,0.94));
+      border: 1.5px solid rgba(0,240,255,0.5); box-shadow: 0 0 36px rgba(168,85,247,0.25);
+    }
+    .price { font-size: 2.6rem; font-weight: 900; color: var(--green); margin: 10px 0 4px; }
+    .price small { font-size: 1rem; color: var(--muted); font-weight: 600; }
+    .perks { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; text-align: left; margin: 22px 0 26px; font-size: 0.92rem; color: #D8E1F8; }
+    .perks li::before { content: "✓ "; color: var(--green); font-weight: 900; }
+    footer { border-top: 1px solid rgba(168,85,247,0.25); padding: 28px 0 42px; margin-top: 40px; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    footer a { color: var(--cyan); text-decoration: none; margin: 0 10px; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="spectrum"></div>
+  <div class="container">
+    <nav>
+      <a class="brand" href="./index.html">
+        <img src="./logo.png" alt="AXIS-CORE Sentinel Logo" />
+        <div>
+          <div class="brand-name">AXIS-CORE SENTINEL</div>
+          <div style="font-size:0.75rem; color:var(--muted);">Android Mobile &amp; Windows PC Security</div>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./demo.html">Live Demo</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-pill">● 100% Local-First Privacy • Zero Tracking • No Cloud Uploads</div>
+      <h1>Cyborg-Grade Defense.<br /><span>Simple Plain-English Protection.</span></h1>
+      <p>
+        Stop hidden AirTags, Bluetooth attacks, unauthorized remote-control apps, ransomware, phishing links, and Stingray 2G downgrades — built for everyday people on Android &amp; Windows.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="./demo.html">Try Live Interactive Mobile Demo</a>
+        <a class="btn btn-outline" href="./privacy.html">Read Local-First Privacy Policy</a>
+      </div>
+      <div class="platforms">
+        <span class="badge">📱 Android 8.0–15+ (Google Play Ready)</span>
+        <span class="badge">💻 Windows 10/11 x64 &amp; Arm64 (Microsoft Store)</span>
+        <span class="badge">🔐 NIST FIPS 203 ML-KEM-768 Post-Quantum</span>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <h2 class="section-title">Everything You Need in 4 Simple Tabs</h2>
+      <p class="section-sub">Zero security jargon, zero bloat, and zero third-party telemetry. Every threat is explained in plain English with 1-tap fixes.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="card-tag" style="background:var(--pink);">1-TAP LOCKDOWN</span>
+          <h3>Panic Lockdown Mode</h3>
+          <p>In one tap, shut down BLE &amp; AirTag scans, lock the local Remote Connections firewall, and audit Stingray 2G, Wi-Fi proxies, and USB debugging.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag" style="background:var(--cyan);">ANTI-STALKING</span>
+          <h3>AirTag Radar &amp; BLE Blocker</h3>
+          <p>Spot nearby Apple AirTags, Samsung SmartTags, Tile, Chipolo, Google Find My tags &amp; Flipper Zero BLE spam floods with plain-English distance &amp; 24/7 Guard.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag" style="background:var(--green);">ZERO-ROOT FIREWALL</span>
+          <h3>Auto-Block Remote Connections</h3>
+          <p>Local on-device Android VpnService sinkhole blocks unauthorized remote-control, spyware, and ransomware apps without ever sending traffic to an external server.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag" style="background:var(--orange);">ANTI-MALWARE</span>
+          <h3>Viruses, Ransomware &amp; Keyloggers</h3>
+          <p>Detects banking trojans, ransomware behaviors, fake system-update APKs, hidden iconless spyware, and screen-reading Accessibility keyloggers.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag" style="background:var(--cyan);">OFFLINE SCAM SHIELD</span>
+          <h3>Anti-Phishing Link &amp; QR Guard</h3>
+          <p>Paste any suspicious SMS or QR link — or share straight from your browser/texts — to catch fake delivery .apk traps, Punycode spoofs, and brand impersonators offline.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag" style="background:var(--purple); color:#fff;">POST-QUANTUM</span>
+          <h3>Stingray Alert &amp; ML-KEM-768</h3>
+          <p>Alerts on forced 2G cell-tower downgrades and seals private texts using NIST FIPS 203 ML-KEM-768 public-key pairing + AES-256-GCM authentication.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="pricing-box">
+        <div class="hero-pill" style="margin-bottom:10px;">Automatic 7-Day Free Trial Included</div>
+        <h2 style="font-size:1.7rem; font-weight:800;">AXIS-CORE Sentinel Pro</h2>
+        <div class="price">$3.33 <small>/ month</small></div>
+        <p style="color:var(--muted); font-size:0.9rem;">Consistent pricing across Google Play &amp; Microsoft Store. Cancel anytime.</p>
+        <ul class="perks">
+          <li>7-day full-featured free trial</li>
+          <li>24/7 Background AirTag &amp; BLE Guard</li>
+          <li>Auto-Block Remote VPN Firewall</li>
+          <li>1-Tap Panic Lockdown Mode</li>
+          <li>Anti-Phishing Link &amp; QR Guard</li>
+          <li>NIST ML-KEM-768 Post-Quantum Scrambler</li>
+        </ul>
+        <a class="btn btn-primary" href="./demo.html">Explore Every Feature in the Live Demo</a>
+      </div>
+    </section>
+
+    <footer>
+      <div style="margin-bottom:10px;">
+        <a href="./index.html">Home</a>
+        <a href="./demo.html">Live Mobile Demo</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms &amp; Subscriptions</a>
+        <a href="mailto:cockyassbastard@gmail.com">Support</a>
+      </div>
+      <div>© 2026 AXIS-CORE Sentinel • Published by Drew Rogian (cockyassbastard@gmail.com)</div>
+    </footer>
+  </div>
+</body>
+</html>
